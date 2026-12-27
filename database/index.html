@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数据库原理 · 完整复习</title>
 <style>
 *{box-sizing:border-box}body{background:#f4f4ef;color:#213642;margin:0;font:16px/1.85 "Microsoft YaHei",sans-serif}nav{position:fixed;inset:0 auto 0 0;width:282px;background:#143844;color:white;padding:24px 16px;overflow:auto}nav a{display:block;color:#e3f4ef;padding:5px;font-size:14px}nav a:hover{background:#245660}b,small{color:#20907e}nav b{color:#8ed7bf;margin-right:6px}main{max-width:1020px;margin-left:282px;padding:3vw}a{color:#087266;text-decoration:none}article,header{background:white;padding:4%;margin-bottom:26px;border-radius:16px}h1,h2{line-height:1.4}h3{color:#935119;margin:0}section{border-top:1px solid #dae4e3;padding:24px 0}pre{overflow:auto;background:#183845;color:#e2f4ef;padding:18px;border-radius:8px;font:15px/1.7 Consolas,monospace}input{width:100%;padding:11px;border:0;border-radius:6px;font-size:16px}summary{cursor:pointer;color:#116e67;font-weight:bold}details{background:#eef7f4;padding:12px 16px;margin-top:12px;border-radius:8px}.quiz{background:#fff4dc}figure{margin:18px 0}img{width:100%;display:block;min-height:100px}figcaption{font-size:14px}section:target,figure:target{outline:3px solid #eab16b}#hits{max-height:34vh;overflow:auto}button{margin-top:10px;padding:6px 12px;cursor:pointer} @media(max-width:800px){nav{position:static;width:auto;max-height:42vh}main{margin:0}h1{font-size:25px}}@media print{nav,.pages{display:none}main{margin:0}article{break-before:page}pre{white-space:pre-wrap;color:black}}
-</style><nav id="top"><a href="../">← 课程首页</a><strong>数据库原理　/　复习目录</strong><input id="q" placeholder="搜索讲义和课件，如 传递依赖"><div id="hits"></div><a href="#intro">回到首页</a><a href="#c1"><b>01</b> 数据库系统引言</a><a href="#c2"><b>02</b> 关系模型与关系代数</a><a href="#c3"><b>03</b> SQL 类型、建库建表与数据修改</a><a href="#c5"><b>05</b> 连接、统计与团队奖金课堂题</a><a href="#c6"><b>06</b> 视图、完整性与授权</a><a href="#c7"><b>07</b> 需求分析、数据流图与 ER 建模</a><a href="#c8"><b>08</b> ER 转换与综合设计案例</a><a href="#c9"><b>09</b> 函数依赖、范式与规范化案例</a><a href="#c10"><b>10</b> 课堂规范化作业与 MySQL C API</a><a href="#c11"><b>11</b> Web 应用、表单与 C 程序</a><a href="#c12"><b>12</b> 函数、存储过程与触发器</a><a href="#c13"><b>13</b> 物理存储与文件组织</a><a href="#c14"><b>14</b> 索引、B+ 树与动态散列</a><a href="#c15"><b>15</b> 一趟扫描、连接与迭代器</a><a href="#c16"><b>16</b> 两趟排序与散列算法</a><a href="#c17"><b>17</b> 查询优化与统计估算</a></nav><main><header id="intro"><small>DATABASE SYSTEMS　 /　 16 讲　·　862 页</small><h1>数据库原理 · 完整复习</h1><p>每节先读讲义，再点开对应原页核对图表、代码和课堂题。每讲末尾有自测，点击题目看解析。搜索匹配讲义和可提取的课件文字，纯图片内文字请看原页。</p><p>★★ 优先动笔练习　　★ 重点理解　　其余覆盖概念与案例</p><p>星级按作业与例题推定。教材目录缺第 4 讲。页码按文件顺序，含两张隐藏页。原页为静态图，动画步骤可能叠在一起。讲义含补充例题和推导，SQL 以 MySQL 为主。</p><a href="完整讲义.md">打开纯文字讲义</a></header><article id="c1"><small>第 1 讲　/　44 页</small><h2>数据库系统引言</h2><section id="g1-1"><h3>课程结构与基本概念</h3><p>理论课平时成绩占 40%，期末考试占 60%。复习时先建立一条主线：现实业务抽象成实体与联系，转换成关系模式，用 SQL 操作，DBMS 再决定怎样从磁盘取回结果。</p><p>数据是对事实的记录，数据库 DB 是长期保存、相互关联、有组织的数据集合。DBMS 是负责定义、操纵和管理数据库的软件。数据库系统 DBS 还包括应用、人员和运行环境。例：学生成绩属于数据，管理这些表的 MySQL 属于 DBMS，教务系统还包含选课网页和管理人员。</p><details class="pages"><summary>查看课件原页　1–9</summary><figure id="f1-1"><figcaption>第 1 讲　·　1 / 44 　<a target="_blank" href="原页/1/1.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第1讲第1页" src="原页/1/1.jpg"><span hidden>《数据库系统原理》
+article#c4 section{overflow:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cadee0;padding:6px}th{background:#eef7f4}</style><nav id="top"><a href="../">← 课程首页</a><strong>数据库原理　/　复习目录</strong><input id="q" placeholder="搜索讲义和课件，如 传递依赖"><div id="hits"></div><a href="#intro">回到首页</a><a href="#c1"><b>01</b> 数据库系统引言</a><a href="#c2"><b>02</b> 关系模型与关系代数</a><a href="#c3"><b>03</b> SQL 类型、建库建表与数据修改</a><a href="#c4"><b>04</b> SQL 数据查询与嵌套子查询</a><a href="#c5"><b>05</b> 连接、统计与团队奖金课堂题</a><a href="#c6"><b>06</b> 视图、完整性与授权</a><a href="#c7"><b>07</b> 需求分析、数据流图与 ER 建模</a><a href="#c8"><b>08</b> ER 转换与综合设计案例</a><a href="#c9"><b>09</b> 函数依赖、范式与规范化案例</a><a href="#c10"><b>10</b> 课堂规范化作业与 MySQL C API</a><a href="#c11"><b>11</b> Web 应用、表单与 C 程序</a><a href="#c12"><b>12</b> 函数、存储过程与触发器</a><a href="#c13"><b>13</b> 物理存储与文件组织</a><a href="#c14"><b>14</b> 索引、B+ 树与动态散列</a><a href="#c15"><b>15</b> 一趟扫描、连接与迭代器</a><a href="#c16"><b>16</b> 两趟排序与散列算法</a><a href="#c17"><b>17</b> 查询优化与统计估算</a></nav><main><header id="intro"><small>DATABASE SYSTEMS　 /　 17 讲　·　862 页</small><h1>数据库原理 · 完整复习</h1><p>每节先读讲义，再点开对应原页核对图表、代码和课堂题。每讲末尾有自测，点击题目看解析。搜索匹配讲义和可提取的课件文字，纯图片内文字请看原页。</p><p>★★ 优先动笔练习　　★ 重点理解　　其余覆盖概念与案例</p><p>星级按作业与例题推定。第 4 讲为补写内容，无独立原页。页码按文件顺序，含两张隐藏页。原页为静态图，动画步骤可能叠在一起。讲义含补充例题和推导，SQL 以 MySQL 为主。</p><a href="完整讲义.md">打开纯文字讲义</a></header><article id="c1"><small>第 1 讲　/　44 页</small><h2>数据库系统引言</h2><section id="g1-1"><h3>课程结构与基本概念</h3><p>理论课平时成绩占 40%，期末考试占 60%。复习时先建立一条主线：现实业务抽象成实体与联系，转换成关系模式，用 SQL 操作，DBMS 再决定怎样从磁盘取回结果。</p><p>数据是对事实的记录，数据库 DB 是长期保存、相互关联、有组织的数据集合。DBMS 是负责定义、操纵和管理数据库的软件。数据库系统 DBS 还包括应用、人员和运行环境。例：学生成绩属于数据，管理这些表的 MySQL 属于 DBMS，教务系统还包含选课网页和管理人员。</p><details class="pages"><summary>查看课件原页　1–9</summary><figure id="f1-1"><figcaption>第 1 讲　·　1 / 44 　<a target="_blank" href="原页/1/1.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第1讲第1页" src="原页/1/1.jpg"><span hidden>《数据库系统原理》
 
 第1讲 引 言
 
@@ -3137,7 +3137,231 @@ WHERE Term != 5;
 
 小结</span></figure><figure id="f3-54"><figcaption>第 3 讲　·　54 / 54 　<a target="_blank" href="原页/3/54.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第3讲第54页" src="原页/3/54.jpg"><span hidden>Thanks！
 
-Q &amp; A</span></figure></details></section></article><article id="c5"><small>第 5 讲　/　41 页</small><h2>连接、统计与团队奖金课堂题</h2><section id="g5-1"><h3>★★ 随堂练习第 1–2 问：三表及循环外码</h3><p>先建团队，再建员工和奖金，最后补负责人外码。假设员工当月最多一条奖金，负责人可暂缺。单个 lead_id 列表达一个团队至多一位负责人；若要求负责人必须属于该团队，需要额外约束。</p><pre>CREATE DATABASE perf;
+Q &amp; A</span></figure></details></section></article><article id="c4"><small>第 4 讲　/　补写讲义　·　<a href="#f5-3">查看第 5 讲课程回顾</a></small><h2>SQL 数据查询语言与嵌套子查询</h2><section id="g4-1"><h3>01　读题与练习数据</h3>
+<p>本讲依据第 5 讲第 3、4 页课程回顾补写。回顾明确展示了集合运算、嵌套查询和 IN。单表查询、分组统计、量词和综合题按前后讲衔接补充。没有第 4 讲原始幻灯片，以下例题为复习用例。</p>
+<p>沿用第 3 讲的选课模式。S 每个学生一行，C 每门课一行，SC 每个学生每门课最多一行。没有 SC 记录表示未选课，有记录但 score 为 NULL 表示选了还没出分。请在空白练习库中运行以下脚本。</p>
+<pre><code class="language-sql">CREATE TABLE S(sid INT PRIMARY KEY, name VARCHAR(20), dept VARCHAR(20));
+CREATE TABLE C(cid VARCHAR(12) PRIMARY KEY, title VARCHAR(30),
+               term INT, credit INT);
+CREATE TABLE SC(sid INT, cid VARCHAR(12), score DECIMAL(5,2),
+ PRIMARY KEY(sid,cid), FOREIGN KEY(sid) REFERENCES S(sid),
+ FOREIGN KEY(cid) REFERENCES C(cid));
+INSERT INTO S VALUES (1,'林一','计算机'),(2,'林二','计算机'),
+ (3,'周三','数学'),(4,'郑四','数学'),(5,'吴五','计算机');
+INSERT INTO C VALUES ('C1','数据库',5,5),('C2','编译',5,4),('C3','算法',4,5);
+INSERT INTO SC VALUES (1,'C1',90),(1,'C2',80),(1,'C3',70),
+ (2,'C1',90),(2,'C2',NULL),(3,'C2',60),(5,'C1',50);
+</code></pre>
+<p>做题先写结果的单位。要学生名单就从 S 出发，要逐门成绩就从 SC 出发，要每门课一个数就按 cid 分组。若还要列出零选课的课程，必须保留 C 的所有行。</p>
+</section><section id="g4-2"><h3>02　★ SELECT、去重、计算列与排序</h3>
+<pre><code class="language-sql">SELECT DISTINCT dept FROM S;
+SELECT sid, score, score+5 AS adjusted
+FROM SC WHERE cid='C1'
+ORDER BY score DESC, sid ASC LIMIT 2 OFFSET 0;
+</code></pre>
+<p>第一条得到两个系。DISTINCT 对整组输出列去重，加上唯一学号后就会得到五行。第二条按分数降序，同分按学号升序，返回 1、2，计算列都为 95，不改变原表。LIMIT 限制条数，OFFSET 从 0 开始跳过指定行数。取前两行与取前两个不同分数是两道题。</p>
+<p>逻辑上先 FROM 和 JOIN，再 WHERE、GROUP BY、HAVING、SELECT、DISTINCT、ORDER BY、LIMIT。通常不能在 WHERE 引用本层刚起的列别名，可以在 ORDER BY 使用。没有排序时不保证返回次序。</p>
+</section><section id="g4-3"><h3>03　★★ 条件筛选与 NULL 三值逻辑</h3>
+<pre><code class="language-sql">SELECT sid FROM S WHERE name LIKE '林_' AND dept IN ('计算机','数学');
+SELECT sid,cid FROM SC WHERE score BETWEEN 60 AND 80;
+SELECT sid,cid FROM SC WHERE score IS NULL;
+</code></pre>
+<p>下划线匹配一个字符，百分号匹配零个或多个字符。要匹配字面下划线可写 LIKE 'A!_%' ESCAPE '!'。BETWEEN 包含两个端点，第二条得到 (1,C2)、(1,C3)、(3,C2)。最后一条只得到 (2,C2)。</p>
+<p>比较运算遇到 NULL 通常产生 UNKNOWN。WHERE 只留下 TRUE，NOT UNKNOWN 仍为 UNKNOWN。FALSE AND UNKNOWN 为 FALSE，TRUE OR UNKNOWN 为 TRUE。NOT、AND、OR 优先级依次降低。查 C1 或 C2 中不及格的记录应写 (cid='C1' OR cid='C2') AND score&lt;60，否则可能把所有 C1 都选进来。</p>
+</section><section id="g4-4"><h3>04　★★ 集合运算 UNION、INTERSECT、EXCEPT</h3>
+<p>令 A 为第 5 学期开的课，B 为学分大于 4 的课。A={C1,C2}，B={C1,C3}。两侧列数相同，对应位置的类型兼容，按位置配对。用课程号比较，避免同名课程混在一起。</p>
+<pre><code class="language-sql">SELECT cid FROM C WHERE term=5
+UNION
+SELECT cid FROM C WHERE credit&gt;4;
+</code></pre>
+<p>把中间运算符替换即可比较结果。</p>
+<table>
+<thead>
+<tr>
+<th>运算</th>
+<th>题意</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNION</td>
+<td>至少满足一项</td>
+<td>C1、C2、C3</td>
+</tr>
+<tr>
+<td>UNION ALL</td>
+<td>直接合并，保留重复</td>
+<td>C1 两次，C2、C3 各一次</td>
+</tr>
+<tr>
+<td>INTERSECT</td>
+<td>同时属于两组</td>
+<td>C1</td>
+</tr>
+<tr>
+<td>EXCEPT</td>
+<td>属于 A 且不属于 B</td>
+<td>C2</td>
+</tr>
+<tr>
+<td>反向 EXCEPT</td>
+<td>属于 B 且不属于 A</td>
+<td>C3</td>
+</tr>
+</tbody>
+</table>
+<p>回顾页的交集示例有 &gt;1 和 &gt;4 两个阈值，此处统一按题干 &gt;4。差集问的是排除高学分课。MySQL 从 8.0.31 起支持 INTERSECT 和 EXCEPT，见 <a href="https://dev.mysql.com/doc/refman/8.0/en/set-operations.html">MySQL 集合运算手册</a>。旧版用 EXISTS 表示交集，用 NOT EXISTS 表示差集。以下求既选 C1 又选 C2 的学生，把 EXISTS 改成 NOT EXISTS 就得到选 C1 没选 C2 的学生。</p>
+<pre><code class="language-sql">SELECT x.sid FROM SC x WHERE x.cid='C1'
+AND EXISTS (SELECT 1 FROM SC y WHERE y.sid=x.sid AND y.cid='C2');
+</code></pre>
+<p>交集为 1、2，差集为 5。不能写 cid='C1' AND cid='C2'，一行只有一个课号。集合运算按行合并两个结果，第 5 讲的连接则按条件把两侧列拼到一起。</p>
+</section><section id="g4-5"><h3>05　★★ 聚合函数与分组过滤</h3>
+<pre><code class="language-sql">SELECT cid,COUNT(*) AS enrolled,COUNT(score) AS graded,
+       SUM(score) AS total,AVG(score) AS mean_score,
+       MIN(score) AS lowest,MAX(score) AS highest
+FROM SC GROUP BY cid HAVING COUNT(*)&gt;=2 ORDER BY cid;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>课程</th>
+<th>选课人数</th>
+<th>已出分</th>
+<th>总分</th>
+<th>均分</th>
+<th>最低</th>
+<th>最高</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>3</td>
+<td>3</td>
+<td>230</td>
+<td>约 76.67</td>
+<td>50</td>
+<td>90</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>3</td>
+<td>2</td>
+<td>140</td>
+<td>70</td>
+<td>60</td>
+<td>80</td>
+</tr>
+</tbody>
+</table>
+<p>COUNT(*) 数行，COUNT(score) 数非空成绩，COUNT(DISTINCT sid) 数不同学生。其余四个聚合忽略 NULL。无 GROUP BY 且输入为空时 COUNT 返回 0，SUM、AVG、MIN、MAX 返回 NULL。AVG(COALESCE(score,0)) 把缺考按零分算，需有明确题意才这样做。</p>
+<p><strong>高频陷阱</strong>　查至少两门已出分且平均成绩不低于 80 的学生。先筛掉低于 80 的分数会改变平均值。分组查询的普通输出列应当列入分组或由分组键唯一确定。</p>
+<pre><code class="language-sql">SELECT sid,AVG(score) AS mean_score FROM SC
+GROUP BY sid HAVING COUNT(score)&gt;=2 AND AVG(score)&gt;=80;
+</code></pre>
+<p>仅 1 号符合，三门均分为 80。2 号有两条选课记录，但仅一门已出分。</p>
+</section><section id="g4-6"><h3>06　★★ 标量子查询、行子查询与派生表</h3>
+<p>先判断内层结果的形状。一个值可以直接比较，一列多行可用 IN，成对比较要保持列的次序，多列多行可放在 FROM 中作为派生表。</p>
+<pre><code class="language-sql">SELECT sid,cid,score FROM SC
+WHERE score &gt; (SELECT AVG(score) FROM SC);
+</code></pre>
+<p>内层把六个非空成绩相加得到 440，平均约 73.33。外层选中 1 号的 C1、C2 和 2 号的 C1。标量子查询返回零行时结果为 NULL，在 MySQL 中返回多行会报错。不要用任意 LIMIT 1 掩盖题意要求的多行结果。</p>
+<pre><code class="language-sql">SELECT sid,cid FROM SC WHERE (sid,cid) IN
+ (SELECT sid,cid FROM SC WHERE score&gt;=90);
+SELECT AVG(t.m) AS student_mean FROM
+ (SELECT sid,AVG(score) AS m FROM SC GROUP BY sid) AS t;
+</code></pre>
+<p>行子查询按一对值匹配，拆成两个独立 IN 可能产生原来没有的组合。派生表 t 先产生 80、90、60、50，再得平均 70。这里每人权重相同，直接 AVG(score) 则每条已出分记录权重相同。</p>
+</section><section id="g4-7"><h3>07　★★ IN 与多层非相关子查询</h3>
+<p>题目要求选过第 5 学期高于 4 学分课程的学生姓名。先找课号，再找学号，最后找姓名。内层没有引用外层别名，能单独执行。</p>
+<pre><code class="language-sql">SELECT sid,name FROM S WHERE sid IN (
+  SELECT sid FROM SC WHERE cid IN (
+    SELECT cid FROM C WHERE term=5 AND credit&gt;4
+  )
+);
+</code></pre>
+<p>最内层 C1，第二层 1、2、5，最外层得到林一、林二、吴五。即使子查询返回重复学号，IN 也不会把外表同一行重复输出。保留 sid 可区分同名学生。</p>
+</section><section id="g4-8"><h3>08　★★ 相关子查询与分组最高分</h3>
+<p>查高于本门课程平均分的成绩。内层用外层当前行的课号限定比较范围。理解时逐行代入，实际执行策略由优化器决定。</p>
+<pre><code class="language-sql">SELECT x.sid,x.cid,x.score FROM SC x
+WHERE x.score &gt; (SELECT AVG(y.score) FROM SC y WHERE y.cid=x.cid);
+</code></pre>
+<p>C1 的两条 90 和 C2 的 80 入选。C3 只有一人，70 等于均分，严格大于不成立。漏掉 y.cid=x.cid 就变成比较全表平均分。把大于改成等号、AVG 换成 MAX，可查每门课所有并列第一。</p>
+<pre><code class="language-sql">SELECT x.cid,x.sid,x.score FROM SC x
+WHERE x.score IS NOT NULL AND NOT EXISTS (
+ SELECT 1 FROM SC y WHERE y.cid=x.cid AND y.score&gt;x.score
+);
+</code></pre>
+<p>没有更高分就属于最高分。必须排除外层 NULL，否则没有任何值能使 y.score&gt;NULL 成立，未出分者会被误判为第一。</p>
+</section><section id="g4-9"><h3>09　★★ EXISTS、NOT EXISTS 与空值陷阱</h3>
+<pre><code class="language-sql">SELECT s.sid,s.name FROM S s WHERE NOT EXISTS (
+ SELECT 1 FROM SC x WHERE x.sid=s.sid
+);
+</code></pre>
+<p>只有 4 号从未选课。EXISTS 只判断有无行，SELECT 1 和 SELECT NULL 在此效果相同。若写 SELECT COUNT(*) 且不分组，即使匹配数是 0 也会返回一行，导致 EXISTS 为真。漏掉 x.sid=s.sid 则所有学生得到同一个判断结果。</p>
+<p><strong>反例</strong>　5 NOT IN (1,2,NULL) 等价于 5&lt;&gt;1 AND 5&lt;&gt;2 AND 5&lt;&gt;NULL，结果 UNKNOWN。若子查询列可能为空，优先按匹配条件写 NOT EXISTS，或在子查询中明确过滤 NULL。本例 SC.sid 是主码组成列，不会为 NULL。</p>
+</section><section id="g4-10"><h3>10　★★ ANY、SOME、ALL 与空集</h3>
+<p>ANY 和 SOME 表示至少一次比较为真，ALL 表示每一次都成立。比较集合非空且没有 NULL 时，可按下表记忆。</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>等价理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x &gt; ANY</td>
+<td>大于最小值</td>
+</tr>
+<tr>
+<td>x &gt; ALL</td>
+<td>大于最大值</td>
+</tr>
+<tr>
+<td>x &lt; ANY</td>
+<td>小于最大值</td>
+</tr>
+<tr>
+<td>x &lt; ALL</td>
+<td>小于最小值</td>
+</tr>
+<tr>
+<td>x = ANY</td>
+<td>IN</td>
+</tr>
+<tr>
+<td>x &lt;&gt; ALL</td>
+<td>NOT IN</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sql">SELECT sid FROM SC WHERE cid='C1' AND score &gt; ALL (
+ SELECT score FROM SC WHERE cid='C2' AND score IS NOT NULL
+);
+</code></pre>
+<p>比较集合为 {80,60}，结果为 1、2。若不排除 NULL，90&gt;ALL(80,60,NULL) 为 UNKNOWN。空集上 ANY 为假、ALL 为真，而空集 MAX 为 NULL，因此不能无条件改写。另一个常见错误是把 &lt;&gt; ANY 当作 NOT IN。对 2 而言，2&lt;&gt;ANY(1,2) 为真。</p>
+</section><section id="g4-11"><h3>11　★★ 双重 NOT EXISTS 实现“所有”</h3>
+<p>题目要求选齐第 5 学期所有课程。先找某人缺的课程，再要求缺课集合为空。两层关联分别锁定当前学生和当前必选课程。</p>
+<pre><code class="language-sql">SELECT s.sid,s.name FROM S s
+WHERE NOT EXISTS (
+ SELECT 1 FROM C c WHERE c.term=5 AND NOT EXISTS (
+  SELECT 1 FROM SC x WHERE x.sid=s.sid AND x.cid=c.cid
+ )
+);
+</code></pre>
+<p>1 号、2 号都选了 C1 和 C2。2 号的 C2 未出分，仍算选过。若改为全部及格，在最内层加 AND x.score&gt;=60，只剩 1 号。若指定学期无课，所有人都满足“没有缺课”。若业务要求至少存在一门目标课，再给最外层加 EXISTS 检查目标课程集。</p>
+<p>另一种写法是比较已选目标课数与目标课总数。分子也要限定学期，否则选了其他学期的课可能凑够数量。</p>
+<pre><code class="language-sql">SELECT s.sid FROM S s WHERE
+ (SELECT COUNT(DISTINCT x.cid) FROM SC x
+  WHERE x.sid=s.sid AND x.cid IN (SELECT cid FROM C WHERE term=5))
+ = (SELECT COUNT(*) FROM C WHERE term=5);
+</code></pre>
+</section><section id="g4-12"><h3>12　★★ 闭卷综合练习</h3>
+<p>先用练习数据手算学号，再写 SQL。注意区分“没有不及格记录”“每门都已及格”和“至少选了一门”。</p>
+<details class="quiz"><summary>自测　查每位学生的已出分门数，包含没选课的人，怎样不用连接实现？</summary><p>在 SELECT 中使用相关标量子查询。SELECT s.sid,(SELECT COUNT(x.score) FROM SC x WHERE x.sid=s.sid) AS n FROM S s ORDER BY s.sid。结果依次是 3、1、1、0、1。</p></details><details class="quiz"><summary>自测　查至少选了一门且每门已选课都有成绩并及格的人。为什么只排除低于 60 分不够？</summary><p>NULL 不会触发小于 60 的判断。SELECT s.sid FROM S s WHERE EXISTS (SELECT 1 FROM SC x WHERE x.sid=s.sid) AND NOT EXISTS (SELECT 1 FROM SC y WHERE y.sid=s.sid AND (y.score IS NULL OR y.score&lt;60))。结果为 1、3。第一层排除未选课的 4 号。</p></details><details class="quiz"><summary>自测　怎样查 C1 的第二高不同分数，保留并列者？</summary><p>SELECT x.sid,x.score FROM SC x WHERE x.cid=&#x27;C1&#x27; AND 1=(SELECT COUNT(DISTINCT y.score) FROM SC y WHERE y.cid=x.cid AND y.score&gt;x.score)。恰有一个不同分数比它高，结果为 5 号的 50 分。直接跳过第一行会再次取到 90。</p></details><details class="quiz"><summary>自测　查同时选了 C1 和 C2 的学生，怎样用分组代替交集？</summary><p>SELECT sid FROM SC WHERE cid IN (&#x27;C1&#x27;,&#x27;C2&#x27;) GROUP BY sid HAVING COUNT(DISTINCT cid)=2。结果为 1、2。先限定课程集合，再计不同课号，不会受其他课程影响。
+</p></details></section></article><article id="c5"><small>第 5 讲　/　41 页</small><h2>连接、统计与团队奖金课堂题</h2><section id="g5-1"><h3>★★ 随堂练习第 1–2 问：三表及循环外码</h3><p>先建团队，再建员工和奖金，最后补负责人外码。假设员工当月最多一条奖金，负责人可暂缺。单个 lead_id 列表达一个团队至多一位负责人；若要求负责人必须属于该团队，需要额外约束。</p><pre>CREATE DATABASE perf;
 USE perf;
 CREATE TABLE teams(team_id INT PRIMARY KEY,team_name VARCHAR(60) NOT NULL,mission TEXT);
 CREATE TABLE staff(staff_id INT PRIMARY KEY,name VARCHAR(40) NOT NULL,
