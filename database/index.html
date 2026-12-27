@@ -1,7 +1,14 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数据库原理 · 完整复习</title>
 <style>
 *{box-sizing:border-box}body{background:#f4f4ef;color:#213642;margin:0;font:16px/1.85 "Microsoft YaHei",sans-serif}nav{position:fixed;inset:0 auto 0 0;width:282px;background:#143844;color:white;padding:24px 16px;overflow:auto}nav a{display:block;color:#e3f4ef;padding:5px;font-size:14px}nav a:hover{background:#245660}b,small{color:#20907e}nav b{color:#8ed7bf;margin-right:6px}main{max-width:1020px;margin-left:282px;padding:3vw}a{color:#087266;text-decoration:none}article,header{background:white;padding:4%;margin-bottom:26px;border-radius:16px}h1,h2{line-height:1.4}h3{color:#935119;margin:0}section{border-top:1px solid #dae4e3;padding:24px 0}pre{overflow:auto;background:#183845;color:#e2f4ef;padding:18px;border-radius:8px;font:15px/1.7 Consolas,monospace}input{width:100%;padding:11px;border:0;border-radius:6px;font-size:16px}summary{cursor:pointer;color:#116e67;font-weight:bold}details{background:#eef7f4;padding:12px 16px;margin-top:12px;border-radius:8px}.quiz{background:#fff4dc}figure{margin:18px 0}img{width:100%;display:block;min-height:100px}figcaption{font-size:14px}section:target,figure:target{outline:3px solid #eab16b}#hits{max-height:34vh;overflow:auto}button{margin-top:10px;padding:6px 12px;cursor:pointer} @media(max-width:800px){nav{position:static;width:auto;max-height:42vh}main{margin:0}h1{font-size:25px}}@media print{nav,.pages{display:none}main{margin:0}article{break-before:page}pre{white-space:pre-wrap;color:black}}
-article#c4 section{overflow:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cadee0;padding:6px}th{background:#eef7f4}</style><nav id="top"><a href="../">← 课程首页</a><strong>数据库原理　/　复习目录</strong><input id="q" placeholder="搜索讲义和课件，如 传递依赖"><div id="hits"></div><a href="#intro">回到首页</a><a href="#c1"><b>01</b> 数据库系统引言</a><a href="#c2"><b>02</b> 关系模型与关系代数</a><a href="#c3"><b>03</b> SQL 类型、建库建表与数据修改</a><a href="#c4"><b>04</b> SQL 数据查询与嵌套子查询</a><a href="#c5"><b>05</b> 连接、统计与团队奖金课堂题</a><a href="#c6"><b>06</b> 视图、完整性与授权</a><a href="#c7"><b>07</b> 需求分析、数据流图与 ER 建模</a><a href="#c8"><b>08</b> ER 转换与综合设计案例</a><a href="#c9"><b>09</b> 函数依赖、范式与规范化案例</a><a href="#c10"><b>10</b> 课堂规范化作业与 MySQL C API</a><a href="#c11"><b>11</b> Web 应用、表单与 C 程序</a><a href="#c12"><b>12</b> 函数、存储过程与触发器</a><a href="#c13"><b>13</b> 物理存储与文件组织</a><a href="#c14"><b>14</b> 索引、B+ 树与动态散列</a><a href="#c15"><b>15</b> 一趟扫描、连接与迭代器</a><a href="#c16"><b>16</b> 两趟排序与散列算法</a><a href="#c17"><b>17</b> 查询优化与统计估算</a></nav><main><header id="intro"><small>DATABASE SYSTEMS　 /　 17 讲　·　862 页</small><h1>数据库原理 · 完整复习</h1><p>每节先读讲义，再点开对应原页核对图表、代码和课堂题。每讲末尾有自测，点击题目看解析。搜索匹配讲义和可提取的课件文字，纯图片内文字请看原页。</p><p>★★ 优先动笔练习　　★ 重点理解　　其余覆盖概念与案例</p><p>星级按作业与例题推定。第 4 讲为补写内容，无独立原页。页码按文件顺序，含两张隐藏页。原页为静态图，动画步骤可能叠在一起。讲义含补充例题和推导，SQL 以 MySQL 为主。</p><a href="完整讲义.md">打开纯文字讲义</a></header><article id="c1"><small>第 1 讲　/　44 页</small><h2>数据库系统引言</h2><section id="g1-1"><h3>课程结构与基本概念</h3><p>理论课平时成绩占 40%，期末考试占 60%。复习时先建立一条主线：现实业务抽象成实体与联系，转换成关系模式，用 SQL 操作，DBMS 再决定怎样从磁盘取回结果。</p><p>数据是对事实的记录，数据库 DB 是长期保存、相互关联、有组织的数据集合。DBMS 是负责定义、操纵和管理数据库的软件。数据库系统 DBS 还包括应用、人员和运行环境。例：学生成绩属于数据，管理这些表的 MySQL 属于 DBMS，教务系统还包含选课网页和管理人员。</p><details class="pages"><summary>查看课件原页　1–9</summary><figure id="f1-1"><figcaption>第 1 讲　·　1 / 44 　<a target="_blank" href="原页/1/1.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第1讲第1页" src="原页/1/1.jpg"><span hidden>《数据库系统原理》
+article#c4 section{overflow:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cadee0;padding:6px}th{background:#eef7f4}</style><style id="light-code">
+body pre,body code{font-family:Consolas,"Cascadia Mono","Microsoft YaHei",monospace;font-variant-ligatures:none}
+body pre{background:#fff;color:#24292f;border:1px solid #dce2e8;border-radius:8px;padding:16px 20px;line-height:1.7;tab-size:4;overflow-x:auto}
+body code{background:#f5f7fa;color:#154976;padding:1px 4px;border-radius:4px}
+body pre code{background:transparent;color:inherit;padding:0;font-size:inherit}
+.cs-k{color:#0000bf}.cs-f{color:#795e26}.cs-t{color:#19766f}.cs-s{color:#a31515}.cs-c{color:#087625}.cs-n{color:#096d50}.cs-o{color:#8537a0}.cs-v{color:#04569c}
+@media print{pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+</style><nav id="top"><a href="../">← 课程首页</a><strong>数据库原理　/　复习目录</strong><input id="q" placeholder="搜索讲义和课件，如 传递依赖"><div id="hits"></div><a href="#intro">回到首页</a><a href="#c1"><b>01</b> 数据库系统引言</a><a href="#c2"><b>02</b> 关系模型与关系代数</a><a href="#c3"><b>03</b> SQL 类型、建库建表与数据修改</a><a href="#c4"><b>04</b> SQL 数据查询与嵌套子查询</a><a href="#c5"><b>05</b> 连接、统计与团队奖金课堂题</a><a href="#c6"><b>06</b> 视图、完整性与授权</a><a href="#c7"><b>07</b> 需求分析、数据流图与 ER 建模</a><a href="#c8"><b>08</b> ER 转换与综合设计案例</a><a href="#c9"><b>09</b> 函数依赖、范式与规范化案例</a><a href="#c10"><b>10</b> 课堂规范化作业与 MySQL C API</a><a href="#c11"><b>11</b> Web 应用、表单与 C 程序</a><a href="#c12"><b>12</b> 函数、存储过程与触发器</a><a href="#c13"><b>13</b> 物理存储与文件组织</a><a href="#c14"><b>14</b> 索引、B+ 树与动态散列</a><a href="#c15"><b>15</b> 一趟扫描、连接与迭代器</a><a href="#c16"><b>16</b> 两趟排序与散列算法</a><a href="#c17"><b>17</b> 查询优化与统计估算</a></nav><main><header id="intro"><small>DATABASE SYSTEMS　 /　 17 讲　·　862 页</small><h1>数据库原理 · 完整复习</h1><p>每节先读讲义，再点开对应原页核对图表、代码和课堂题。每讲末尾有自测，点击题目看解析。搜索匹配讲义和可提取的课件文字，纯图片内文字请看原页。</p><p>★★ 优先动笔练习　　★ 重点理解　　其余覆盖概念与案例</p><p>星级按作业与例题推定。第 4 讲为补写内容，无独立原页。页码按文件顺序，含两张隐藏页。原页为静态图，动画步骤可能叠在一起。讲义含补充例题和推导，SQL 以 MySQL 为主。</p><a href="完整讲义.md">打开纯文字讲义</a></header><article id="c1"><small>第 1 讲　/　44 页</small><h2>数据库系统引言</h2><section id="g1-1"><h3>课程结构与基本概念</h3><p>理论课平时成绩占 40%，期末考试占 60%。复习时先建立一条主线：现实业务抽象成实体与联系，转换成关系模式，用 SQL 操作，DBMS 再决定怎样从磁盘取回结果。</p><p>数据是对事实的记录，数据库 DB 是长期保存、相互关联、有组织的数据集合。DBMS 是负责定义、操纵和管理数据库的软件。数据库系统 DBS 还包括应用、人员和运行环境。例：学生成绩属于数据，管理这些表的 MySQL 属于 DBMS，教务系统还包含选课网页和管理人员。</p><details class="pages"><summary>查看课件原页　1–9</summary><figure id="f1-1"><figcaption>第 1 讲　·　1 / 44 　<a target="_blank" href="原页/1/1.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第1讲第1页" src="原页/1/1.jpg"><span hidden>《数据库系统原理》
 
 第1讲 引 言
 
@@ -2379,9 +2386,9 @@ ENUM和SET是比较特殊的字符串数据列类型，它们的取值范围是�
 
 2 SQL数据类型
 
-19/50</span></figure></details></section><section id="g3-21"><h3>库操作和结构检查</h3><p>先确认当前数据库，再确认表定义。SHOW TABLES 看表清单，DESC 看列，SHOW CREATE TABLE 可核对完整约束。</p><pre>CREATE DATABASE IF NOT EXISTS school;
-USE school;
-SHOW TABLES;
+19/50</span></figure></details></section><section id="g3-21"><h3>库操作和结构检查</h3><p>先确认当前数据库，再确认表定义。SHOW TABLES 看表清单，DESC 看列，SHOW CREATE TABLE 可核对完整约束。</p><pre><span class="cs-k">CREATE</span> <span class="cs-k">DATABASE</span> <span class="cs-k">IF</span> <span class="cs-k">NOT</span> <span class="cs-k">EXISTS</span> <span class="cs-v">school</span>;
+<span class="cs-v">USE</span> <span class="cs-v">school</span>;
+<span class="cs-k">SHOW</span> <span class="cs-v">TABLES</span>;
 </pre><details class="pages"><summary>查看课件原页　21–26</summary><figure id="f3-21"><figcaption>第 3 讲　·　21 / 54 　<a target="_blank" href="原页/3/21.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第3讲第21页" src="原页/3/21.jpg"><span hidden>3 SQL数据定义语言
 
 3.1 数据库操作
@@ -2506,13 +2513,13 @@ CASCADE（级联）表示在删除某模式时，该模式中的所有对象（�
 
 而RESTRICT（限制）表示如果该模式中仍然包含对象（如表、视图或约束等）
 
-，则拒绝删除该模式；只有在模式为空时才能删除。</span></figure></details></section><section id="g3-27"><h3>★★ 表定义与约束</h3><p>列定义依次考虑类型、是否允许空、默认值和约束。一个表只能有一个主码，但一个主码可以含多列。UNIQUE 可有多组，在 MySQL 中可出现多个 NULL。外码两边定义应兼容。以下假设学生和课程父表已存在。</p><pre>CREATE TABLE SC (
-  sid INT NOT NULL, cid VARCHAR(12) NOT NULL,
-  score DECIMAL(5,2),
-  PRIMARY KEY(sid,cid),
-  FOREIGN KEY(sid) REFERENCES S(sid),
-  FOREIGN KEY(cid) REFERENCES C(cid),
-  CHECK(score BETWEEN 0 AND 100)
+，则拒绝删除该模式；只有在模式为空时才能删除。</span></figure></details></section><section id="g3-27"><h3>★★ 表定义与约束</h3><p>列定义依次考虑类型、是否允许空、默认值和约束。一个表只能有一个主码，但一个主码可以含多列。UNIQUE 可有多组，在 MySQL 中可出现多个 NULL。外码两边定义应兼容。以下假设学生和课程父表已存在。</p><pre><span class="cs-k">CREATE</span> <span class="cs-k">TABLE</span> <span class="cs-v">SC</span> (
+  <span class="cs-v">sid</span> <span class="cs-f">INT</span> <span class="cs-k">NOT</span> <span class="cs-k">NULL</span>, <span class="cs-v">cid</span> <span class="cs-f">VARCHAR</span>(<span class="cs-n">12</span>) <span class="cs-k">NOT</span> <span class="cs-k">NULL</span>,
+  <span class="cs-v">score</span> <span class="cs-f">DECIMAL</span>(<span class="cs-n">5</span>,<span class="cs-n">2</span>),
+  <span class="cs-k">PRIMARY</span> <span class="cs-k">KEY</span>(<span class="cs-v">sid</span>,<span class="cs-v">cid</span>),
+  <span class="cs-k">FOREIGN</span> <span class="cs-k">KEY</span>(<span class="cs-v">sid</span>) <span class="cs-k">REFERENCES</span> <span class="cs-f">S</span>(<span class="cs-v">sid</span>),
+  <span class="cs-k">FOREIGN</span> <span class="cs-k">KEY</span>(<span class="cs-v">cid</span>) <span class="cs-k">REFERENCES</span> <span class="cs-k">C</span>(<span class="cs-v">cid</span>),
+  <span class="cs-k">CHECK</span>(<span class="cs-v">score</span> <span class="cs-k">BETWEEN</span> <span class="cs-n">0</span> <span class="cs-k">AND</span> <span class="cs-n">100</span>)
 );
 </pre><p>允许未出分时可让 score 为 NULL。若要求必须有分数，另加 NOT NULL。复合主码阻止同一学生重复选同一门课，保留多次重修需重新考虑键。</p><details class="pages"><summary>查看课件原页　27–35</summary><figure id="f3-27"><figcaption>第 3 讲　·　27 / 54 　<a target="_blank" href="原页/3/27.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第3讲第27页" src="原页/3/27.jpg"><span hidden>1. 创建表
 
@@ -2766,10 +2773,10 @@ CScore float NOT NULL
 
 表3 成绩信息表Score_Info的表结构
 
-34/50</span></figure></details></section><section id="g3-36"><h3>★ 结构修改与删除</h3><p>ADD 增列，MODIFY 改列定义，CHANGE 可同时改名和定义，DROP COLUMN 删除列。修改类型前先判断旧数据能否转换，修改列定义时重写需保留的约束。以下只作语法示例。</p><pre>ALTER TABLE SC ADD note VARCHAR(50);
-ALTER TABLE SC MODIFY note VARCHAR(100);
-ALTER TABLE SC CHANGE note remark VARCHAR(100);
-ALTER TABLE SC DROP COLUMN remark;
+34/50</span></figure></details></section><section id="g3-36"><h3>★ 结构修改与删除</h3><p>ADD 增列，MODIFY 改列定义，CHANGE 可同时改名和定义，DROP COLUMN 删除列。修改类型前先判断旧数据能否转换，修改列定义时重写需保留的约束。以下只作语法示例。</p><pre><span class="cs-k">ALTER</span> <span class="cs-k">TABLE</span> <span class="cs-v">SC</span> <span class="cs-k">ADD</span> <span class="cs-v">note</span> <span class="cs-f">VARCHAR</span>(<span class="cs-n">50</span>);
+<span class="cs-k">ALTER</span> <span class="cs-k">TABLE</span> <span class="cs-v">SC</span> <span class="cs-k">MODIFY</span> <span class="cs-v">note</span> <span class="cs-f">VARCHAR</span>(<span class="cs-n">100</span>);
+<span class="cs-k">ALTER</span> <span class="cs-k">TABLE</span> <span class="cs-v">SC</span> <span class="cs-v">CHANGE</span> <span class="cs-v">note</span> <span class="cs-v">remark</span> <span class="cs-f">VARCHAR</span>(<span class="cs-n">100</span>);
+<span class="cs-k">ALTER</span> <span class="cs-k">TABLE</span> <span class="cs-v">SC</span> <span class="cs-k">DROP</span> <span class="cs-k">COLUMN</span> <span class="cs-v">remark</span>;
 </pre><details class="pages"><summary>查看课件原页　36–44</summary><figure id="f3-36"><figcaption>第 3 讲　·　36 / 54 　<a target="_blank" href="原页/3/36.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第3讲第36页" src="原页/3/36.jpg"><span hidden>CREATE TABLE Score_Info
 
 (
@@ -2992,9 +2999,9 @@ DROP TABLE Score_Info;
 
 3.3 SQL数据表操作
 
-41/50</span></figure></details></section><section id="g3-45"><h3>★★ 插入、更新、删除</h3><p>显式列出目标列，值的顺序与列对应。UPDATE 的多个赋值用逗号分隔，WHERE 限制行。先用同一条件 SELECT 检查范围。同名学生可能不止一个，应优先使用编号。</p><pre>INSERT INTO SC(sid,cid,score) VALUES (1,&#x27;C1&#x27;,85),(2,&#x27;C1&#x27;,NULL);
-UPDATE SC SET score=90 WHERE sid=1 AND cid=&#x27;C1&#x27;;
-DELETE FROM SC WHERE sid=2 AND cid=&#x27;C1&#x27;;
+41/50</span></figure></details></section><section id="g3-45"><h3>★★ 插入、更新、删除</h3><p>显式列出目标列，值的顺序与列对应。UPDATE 的多个赋值用逗号分隔，WHERE 限制行。先用同一条件 SELECT 检查范围。同名学生可能不止一个，应优先使用编号。</p><pre><span class="cs-k">INSERT</span> <span class="cs-k">INTO</span> <span class="cs-f">SC</span>(<span class="cs-v">sid</span>,<span class="cs-v">cid</span>,<span class="cs-v">score</span>) <span class="cs-k">VALUES</span> (<span class="cs-n">1</span>,<span class="cs-s">'C1'</span>,<span class="cs-n">85</span>),(<span class="cs-n">2</span>,<span class="cs-s">'C1'</span>,<span class="cs-k">NULL</span>);
+<span class="cs-k">UPDATE</span> <span class="cs-v">SC</span> <span class="cs-k">SET</span> <span class="cs-v">score</span><span class="cs-o">=</span><span class="cs-n">90</span> <span class="cs-k">WHERE</span> <span class="cs-v">sid</span><span class="cs-o">=</span><span class="cs-n">1</span> <span class="cs-k">AND</span> <span class="cs-v">cid</span><span class="cs-o">=</span><span class="cs-s">'C1'</span>;
+<span class="cs-k">DELETE</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-k">WHERE</span> <span class="cs-v">sid</span><span class="cs-o">=</span><span class="cs-n">2</span> <span class="cs-k">AND</span> <span class="cs-v">cid</span><span class="cs-o">=</span><span class="cs-s">'C1'</span>;
 </pre><p>DELETE 可按条件删行，TRUNCATE 清空整表，DROP TABLE 连定义一起删除。删除父表或父行要考虑外码依赖。</p><details class="quiz"><summary>自测　 存 100.00 用 DECIMAL(4,2) 足够吗？</summary><p>不够。整数部分只有两位，应至少用 DECIMAL(5,2)，再另加成绩范围约束。</p></details><details class="pages"><summary>查看课件原页　45–54</summary><figure id="f3-45"><figcaption>第 3 讲　·　45 / 54 　<a target="_blank" href="原页/3/45.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第3讲第45页" src="原页/3/45.jpg"><span hidden>VALUES子句。包含各列需要插入的数据清单，数据的顺序要与列的顺序相对应。若
 
 tb1_name后不给出列名，则在VALUES子句中要给出每列的值，如果列值为空，则值必
@@ -3140,39 +3147,39 @@ WHERE Term != 5;
 Q &amp; A</span></figure></details></section></article><article id="c4"><small>第 4 讲　/　补写讲义　·　<a href="#f5-3">查看第 5 讲课程回顾</a></small><h2>SQL 数据查询语言与嵌套子查询</h2><section id="g4-1"><h3>01　读题与练习数据</h3>
 <p>本讲依据第 5 讲第 3、4 页课程回顾补写。回顾明确展示了集合运算、嵌套查询和 IN。单表查询、分组统计、量词和综合题按前后讲衔接补充。没有第 4 讲原始幻灯片，以下例题为复习用例。</p>
 <p>沿用第 3 讲的选课模式。S 每个学生一行，C 每门课一行，SC 每个学生每门课最多一行。没有 SC 记录表示未选课，有记录但 score 为 NULL 表示选了还没出分。请在空白练习库中运行以下脚本。</p>
-<pre><code class="language-sql">CREATE TABLE S(sid INT PRIMARY KEY, name VARCHAR(20), dept VARCHAR(20));
-CREATE TABLE C(cid VARCHAR(12) PRIMARY KEY, title VARCHAR(30),
-               term INT, credit INT);
-CREATE TABLE SC(sid INT, cid VARCHAR(12), score DECIMAL(5,2),
- PRIMARY KEY(sid,cid), FOREIGN KEY(sid) REFERENCES S(sid),
- FOREIGN KEY(cid) REFERENCES C(cid));
-INSERT INTO S VALUES (1,'林一','计算机'),(2,'林二','计算机'),
- (3,'周三','数学'),(4,'郑四','数学'),(5,'吴五','计算机');
-INSERT INTO C VALUES ('C1','数据库',5,5),('C2','编译',5,4),('C3','算法',4,5);
-INSERT INTO SC VALUES (1,'C1',90),(1,'C2',80),(1,'C3',70),
- (2,'C1',90),(2,'C2',NULL),(3,'C2',60),(5,'C1',50);
+<pre><code class="language-sql"><span class="cs-k">CREATE</span> <span class="cs-k">TABLE</span> <span class="cs-f">S</span>(<span class="cs-v">sid</span> <span class="cs-f">INT</span> <span class="cs-k">PRIMARY</span> <span class="cs-k">KEY</span>, <span class="cs-v">name</span> <span class="cs-f">VARCHAR</span>(<span class="cs-n">20</span>), <span class="cs-v">dept</span> <span class="cs-f">VARCHAR</span>(<span class="cs-n">20</span>));
+<span class="cs-k">CREATE</span> <span class="cs-k">TABLE</span> <span class="cs-k">C</span>(<span class="cs-v">cid</span> <span class="cs-f">VARCHAR</span>(<span class="cs-n">12</span>) <span class="cs-k">PRIMARY</span> <span class="cs-k">KEY</span>, <span class="cs-v">title</span> <span class="cs-f">VARCHAR</span>(<span class="cs-n">30</span>),
+               <span class="cs-v">term</span> <span class="cs-f">INT</span>, <span class="cs-v">credit</span> <span class="cs-f">INT</span>);
+<span class="cs-k">CREATE</span> <span class="cs-k">TABLE</span> <span class="cs-f">SC</span>(<span class="cs-v">sid</span> <span class="cs-f">INT</span>, <span class="cs-v">cid</span> <span class="cs-f">VARCHAR</span>(<span class="cs-n">12</span>), <span class="cs-v">score</span> <span class="cs-f">DECIMAL</span>(<span class="cs-n">5</span>,<span class="cs-n">2</span>),
+ <span class="cs-k">PRIMARY</span> <span class="cs-k">KEY</span>(<span class="cs-v">sid</span>,<span class="cs-v">cid</span>), <span class="cs-k">FOREIGN</span> <span class="cs-k">KEY</span>(<span class="cs-v">sid</span>) <span class="cs-k">REFERENCES</span> <span class="cs-f">S</span>(<span class="cs-v">sid</span>),
+ <span class="cs-k">FOREIGN</span> <span class="cs-k">KEY</span>(<span class="cs-v">cid</span>) <span class="cs-k">REFERENCES</span> <span class="cs-k">C</span>(<span class="cs-v">cid</span>));
+<span class="cs-k">INSERT</span> <span class="cs-k">INTO</span> <span class="cs-v">S</span> <span class="cs-k">VALUES</span> (<span class="cs-n">1</span>,<span class="cs-s">'林一'</span>,<span class="cs-s">'计算机'</span>),(<span class="cs-n">2</span>,<span class="cs-s">'林二'</span>,<span class="cs-s">'计算机'</span>),
+ (<span class="cs-n">3</span>,<span class="cs-s">'周三'</span>,<span class="cs-s">'数学'</span>),(<span class="cs-n">4</span>,<span class="cs-s">'郑四'</span>,<span class="cs-s">'数学'</span>),(<span class="cs-n">5</span>,<span class="cs-s">'吴五'</span>,<span class="cs-s">'计算机'</span>);
+<span class="cs-k">INSERT</span> <span class="cs-k">INTO</span> <span class="cs-k">C</span> <span class="cs-k">VALUES</span> (<span class="cs-s">'C1'</span>,<span class="cs-s">'数据库'</span>,<span class="cs-n">5</span>,<span class="cs-n">5</span>),(<span class="cs-s">'C2'</span>,<span class="cs-s">'编译'</span>,<span class="cs-n">5</span>,<span class="cs-n">4</span>),(<span class="cs-s">'C3'</span>,<span class="cs-s">'算法'</span>,<span class="cs-n">4</span>,<span class="cs-n">5</span>);
+<span class="cs-k">INSERT</span> <span class="cs-k">INTO</span> <span class="cs-v">SC</span> <span class="cs-k">VALUES</span> (<span class="cs-n">1</span>,<span class="cs-s">'C1'</span>,<span class="cs-n">90</span>),(<span class="cs-n">1</span>,<span class="cs-s">'C2'</span>,<span class="cs-n">80</span>),(<span class="cs-n">1</span>,<span class="cs-s">'C3'</span>,<span class="cs-n">70</span>),
+ (<span class="cs-n">2</span>,<span class="cs-s">'C1'</span>,<span class="cs-n">90</span>),(<span class="cs-n">2</span>,<span class="cs-s">'C2'</span>,<span class="cs-k">NULL</span>),(<span class="cs-n">3</span>,<span class="cs-s">'C2'</span>,<span class="cs-n">60</span>),(<span class="cs-n">5</span>,<span class="cs-s">'C1'</span>,<span class="cs-n">50</span>);
 </code></pre>
 <p>做题先写结果的单位。要学生名单就从 S 出发，要逐门成绩就从 SC 出发，要每门课一个数就按 cid 分组。若还要列出零选课的课程，必须保留 C 的所有行。</p>
 </section><section id="g4-2"><h3>02　★ SELECT、去重、计算列与排序</h3>
-<pre><code class="language-sql">SELECT DISTINCT dept FROM S;
-SELECT sid, score, score+5 AS adjusted
-FROM SC WHERE cid='C1'
-ORDER BY score DESC, sid ASC LIMIT 2 OFFSET 0;
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-k">DISTINCT</span> <span class="cs-v">dept</span> <span class="cs-k">FROM</span> <span class="cs-v">S</span>;
+<span class="cs-k">SELECT</span> <span class="cs-v">sid</span>, <span class="cs-v">score</span>, <span class="cs-v">score</span><span class="cs-o">+</span><span class="cs-n">5</span> <span class="cs-k">AS</span> <span class="cs-v">adjusted</span>
+<span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-k">WHERE</span> <span class="cs-v">cid</span><span class="cs-o">=</span><span class="cs-s">'C1'</span>
+<span class="cs-k">ORDER</span> <span class="cs-k">BY</span> <span class="cs-v">score</span> <span class="cs-k">DESC</span>, <span class="cs-v">sid</span> <span class="cs-k">ASC</span> <span class="cs-k">LIMIT</span> <span class="cs-n">2</span> <span class="cs-k">OFFSET</span> <span class="cs-n">0</span>;
 </code></pre>
 <p>第一条得到两个系。DISTINCT 对整组输出列去重，加上唯一学号后就会得到五行。第二条按分数降序，同分按学号升序，返回 1、2，计算列都为 95，不改变原表。LIMIT 限制条数，OFFSET 从 0 开始跳过指定行数。取前两行与取前两个不同分数是两道题。</p>
 <p>逻辑上先 FROM 和 JOIN，再 WHERE、GROUP BY、HAVING、SELECT、DISTINCT、ORDER BY、LIMIT。通常不能在 WHERE 引用本层刚起的列别名，可以在 ORDER BY 使用。没有排序时不保证返回次序。</p>
 </section><section id="g4-3"><h3>03　★★ 条件筛选与 NULL 三值逻辑</h3>
-<pre><code class="language-sql">SELECT sid FROM S WHERE name LIKE '林_' AND dept IN ('计算机','数学');
-SELECT sid,cid FROM SC WHERE score BETWEEN 60 AND 80;
-SELECT sid,cid FROM SC WHERE score IS NULL;
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">sid</span> <span class="cs-k">FROM</span> <span class="cs-v">S</span> <span class="cs-k">WHERE</span> <span class="cs-v">name</span> <span class="cs-k">LIKE</span> <span class="cs-s">'林_'</span> <span class="cs-k">AND</span> <span class="cs-v">dept</span> <span class="cs-k">IN</span> (<span class="cs-s">'计算机'</span>,<span class="cs-s">'数学'</span>);
+<span class="cs-k">SELECT</span> <span class="cs-v">sid</span>,<span class="cs-v">cid</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-k">WHERE</span> <span class="cs-v">score</span> <span class="cs-k">BETWEEN</span> <span class="cs-n">60</span> <span class="cs-k">AND</span> <span class="cs-n">80</span>;
+<span class="cs-k">SELECT</span> <span class="cs-v">sid</span>,<span class="cs-v">cid</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-k">WHERE</span> <span class="cs-v">score</span> <span class="cs-k">IS</span> <span class="cs-k">NULL</span>;
 </code></pre>
 <p>下划线匹配一个字符，百分号匹配零个或多个字符。要匹配字面下划线可写 LIKE 'A!_%' ESCAPE '!'。BETWEEN 包含两个端点，第二条得到 (1,C2)、(1,C3)、(3,C2)。最后一条只得到 (2,C2)。</p>
 <p>比较运算遇到 NULL 通常产生 UNKNOWN。WHERE 只留下 TRUE，NOT UNKNOWN 仍为 UNKNOWN。FALSE AND UNKNOWN 为 FALSE，TRUE OR UNKNOWN 为 TRUE。NOT、AND、OR 优先级依次降低。查 C1 或 C2 中不及格的记录应写 (cid='C1' OR cid='C2') AND score&lt;60，否则可能把所有 C1 都选进来。</p>
 </section><section id="g4-4"><h3>04　★★ 集合运算 UNION、INTERSECT、EXCEPT</h3>
 <p>令 A 为第 5 学期开的课，B 为学分大于 4 的课。A={C1,C2}，B={C1,C3}。两侧列数相同，对应位置的类型兼容，按位置配对。用课程号比较，避免同名课程混在一起。</p>
-<pre><code class="language-sql">SELECT cid FROM C WHERE term=5
-UNION
-SELECT cid FROM C WHERE credit&gt;4;
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">cid</span> <span class="cs-k">FROM</span> <span class="cs-k">C</span> <span class="cs-k">WHERE</span> <span class="cs-v">term</span><span class="cs-o">=</span><span class="cs-n">5</span>
+<span class="cs-k">UNION</span>
+<span class="cs-k">SELECT</span> <span class="cs-v">cid</span> <span class="cs-k">FROM</span> <span class="cs-k">C</span> <span class="cs-k">WHERE</span> <span class="cs-v">credit</span><span class="cs-o">&gt;</span><span class="cs-n">4</span>;
 </code></pre>
 <p>把中间运算符替换即可比较结果。</p>
 <table>
@@ -3212,15 +3219,15 @@ SELECT cid FROM C WHERE credit&gt;4;
 </tbody>
 </table>
 <p>回顾页的交集示例有 &gt;1 和 &gt;4 两个阈值，此处统一按题干 &gt;4。差集问的是排除高学分课。MySQL 从 8.0.31 起支持 INTERSECT 和 EXCEPT，见 <a href="https://dev.mysql.com/doc/refman/8.0/en/set-operations.html">MySQL 集合运算手册</a>。旧版用 EXISTS 表示交集，用 NOT EXISTS 表示差集。以下求既选 C1 又选 C2 的学生，把 EXISTS 改成 NOT EXISTS 就得到选 C1 没选 C2 的学生。</p>
-<pre><code class="language-sql">SELECT x.sid FROM SC x WHERE x.cid='C1'
-AND EXISTS (SELECT 1 FROM SC y WHERE y.sid=x.sid AND y.cid='C2');
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">x</span>.<span class="cs-v">sid</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-v">x</span> <span class="cs-k">WHERE</span> <span class="cs-v">x</span>.<span class="cs-v">cid</span><span class="cs-o">=</span><span class="cs-s">'C1'</span>
+<span class="cs-k">AND</span> <span class="cs-k">EXISTS</span> (<span class="cs-k">SELECT</span> <span class="cs-n">1</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-v">y</span> <span class="cs-k">WHERE</span> <span class="cs-v">y</span>.<span class="cs-v">sid</span><span class="cs-o">=</span><span class="cs-v">x</span>.<span class="cs-v">sid</span> <span class="cs-k">AND</span> <span class="cs-v">y</span>.<span class="cs-v">cid</span><span class="cs-o">=</span><span class="cs-s">'C2'</span>);
 </code></pre>
 <p>交集为 1、2，差集为 5。不能写 cid='C1' AND cid='C2'，一行只有一个课号。集合运算按行合并两个结果，第 5 讲的连接则按条件把两侧列拼到一起。</p>
 </section><section id="g4-5"><h3>05　★★ 聚合函数与分组过滤</h3>
-<pre><code class="language-sql">SELECT cid,COUNT(*) AS enrolled,COUNT(score) AS graded,
-       SUM(score) AS total,AVG(score) AS mean_score,
-       MIN(score) AS lowest,MAX(score) AS highest
-FROM SC GROUP BY cid HAVING COUNT(*)&gt;=2 ORDER BY cid;
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">cid</span>,<span class="cs-k">COUNT</span>(<span class="cs-o">*</span>) <span class="cs-k">AS</span> <span class="cs-v">enrolled</span>,<span class="cs-k">COUNT</span>(<span class="cs-v">score</span>) <span class="cs-k">AS</span> <span class="cs-v">graded</span>,
+       <span class="cs-k">SUM</span>(<span class="cs-v">score</span>) <span class="cs-k">AS</span> <span class="cs-v">total</span>,<span class="cs-k">AVG</span>(<span class="cs-v">score</span>) <span class="cs-k">AS</span> <span class="cs-v">mean_score</span>,
+       <span class="cs-k">MIN</span>(<span class="cs-v">score</span>) <span class="cs-k">AS</span> <span class="cs-v">lowest</span>,<span class="cs-k">MAX</span>(<span class="cs-v">score</span>) <span class="cs-k">AS</span> <span class="cs-v">highest</span>
+<span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-k">GROUP</span> <span class="cs-k">BY</span> <span class="cs-v">cid</span> <span class="cs-k">HAVING</span> <span class="cs-k">COUNT</span>(<span class="cs-o">*</span>)<span class="cs-o">&gt;</span><span class="cs-o">=</span><span class="cs-n">2</span> <span class="cs-k">ORDER</span> <span class="cs-k">BY</span> <span class="cs-v">cid</span>;
 </code></pre>
 <table>
 <thead>
@@ -3257,46 +3264,46 @@ FROM SC GROUP BY cid HAVING COUNT(*)&gt;=2 ORDER BY cid;
 </table>
 <p>COUNT(*) 数行，COUNT(score) 数非空成绩，COUNT(DISTINCT sid) 数不同学生。其余四个聚合忽略 NULL。无 GROUP BY 且输入为空时 COUNT 返回 0，SUM、AVG、MIN、MAX 返回 NULL。AVG(COALESCE(score,0)) 把缺考按零分算，需有明确题意才这样做。</p>
 <p><strong>高频陷阱</strong>　查至少两门已出分且平均成绩不低于 80 的学生。先筛掉低于 80 的分数会改变平均值。分组查询的普通输出列应当列入分组或由分组键唯一确定。</p>
-<pre><code class="language-sql">SELECT sid,AVG(score) AS mean_score FROM SC
-GROUP BY sid HAVING COUNT(score)&gt;=2 AND AVG(score)&gt;=80;
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">sid</span>,<span class="cs-k">AVG</span>(<span class="cs-v">score</span>) <span class="cs-k">AS</span> <span class="cs-v">mean_score</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span>
+<span class="cs-k">GROUP</span> <span class="cs-k">BY</span> <span class="cs-v">sid</span> <span class="cs-k">HAVING</span> <span class="cs-k">COUNT</span>(<span class="cs-v">score</span>)<span class="cs-o">&gt;</span><span class="cs-o">=</span><span class="cs-n">2</span> <span class="cs-k">AND</span> <span class="cs-k">AVG</span>(<span class="cs-v">score</span>)<span class="cs-o">&gt;</span><span class="cs-o">=</span><span class="cs-n">80</span>;
 </code></pre>
 <p>仅 1 号符合，三门均分为 80。2 号有两条选课记录，但仅一门已出分。</p>
 </section><section id="g4-6"><h3>06　★★ 标量子查询、行子查询与派生表</h3>
 <p>先判断内层结果的形状。一个值可以直接比较，一列多行可用 IN，成对比较要保持列的次序，多列多行可放在 FROM 中作为派生表。</p>
-<pre><code class="language-sql">SELECT sid,cid,score FROM SC
-WHERE score &gt; (SELECT AVG(score) FROM SC);
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">sid</span>,<span class="cs-v">cid</span>,<span class="cs-v">score</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span>
+<span class="cs-k">WHERE</span> <span class="cs-v">score</span> <span class="cs-o">&gt;</span> (<span class="cs-k">SELECT</span> <span class="cs-k">AVG</span>(<span class="cs-v">score</span>) <span class="cs-k">FROM</span> <span class="cs-v">SC</span>);
 </code></pre>
 <p>内层把六个非空成绩相加得到 440，平均约 73.33。外层选中 1 号的 C1、C2 和 2 号的 C1。标量子查询返回零行时结果为 NULL，在 MySQL 中返回多行会报错。不要用任意 LIMIT 1 掩盖题意要求的多行结果。</p>
-<pre><code class="language-sql">SELECT sid,cid FROM SC WHERE (sid,cid) IN
- (SELECT sid,cid FROM SC WHERE score&gt;=90);
-SELECT AVG(t.m) AS student_mean FROM
- (SELECT sid,AVG(score) AS m FROM SC GROUP BY sid) AS t;
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">sid</span>,<span class="cs-v">cid</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-k">WHERE</span> (<span class="cs-v">sid</span>,<span class="cs-v">cid</span>) <span class="cs-k">IN</span>
+ (<span class="cs-k">SELECT</span> <span class="cs-v">sid</span>,<span class="cs-v">cid</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-k">WHERE</span> <span class="cs-v">score</span><span class="cs-o">&gt;</span><span class="cs-o">=</span><span class="cs-n">90</span>);
+<span class="cs-k">SELECT</span> <span class="cs-k">AVG</span>(<span class="cs-v">t</span>.<span class="cs-v">m</span>) <span class="cs-k">AS</span> <span class="cs-v">student_mean</span> <span class="cs-k">FROM</span>
+ (<span class="cs-k">SELECT</span> <span class="cs-v">sid</span>,<span class="cs-k">AVG</span>(<span class="cs-v">score</span>) <span class="cs-k">AS</span> <span class="cs-v">m</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-k">GROUP</span> <span class="cs-k">BY</span> <span class="cs-v">sid</span>) <span class="cs-k">AS</span> <span class="cs-v">t</span>;
 </code></pre>
 <p>行子查询按一对值匹配，拆成两个独立 IN 可能产生原来没有的组合。派生表 t 先产生 80、90、60、50，再得平均 70。这里每人权重相同，直接 AVG(score) 则每条已出分记录权重相同。</p>
 </section><section id="g4-7"><h3>07　★★ IN 与多层非相关子查询</h3>
 <p>题目要求选过第 5 学期高于 4 学分课程的学生姓名。先找课号，再找学号，最后找姓名。内层没有引用外层别名，能单独执行。</p>
-<pre><code class="language-sql">SELECT sid,name FROM S WHERE sid IN (
-  SELECT sid FROM SC WHERE cid IN (
-    SELECT cid FROM C WHERE term=5 AND credit&gt;4
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">sid</span>,<span class="cs-v">name</span> <span class="cs-k">FROM</span> <span class="cs-v">S</span> <span class="cs-k">WHERE</span> <span class="cs-v">sid</span> <span class="cs-k">IN</span> (
+  <span class="cs-k">SELECT</span> <span class="cs-v">sid</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-k">WHERE</span> <span class="cs-v">cid</span> <span class="cs-k">IN</span> (
+    <span class="cs-k">SELECT</span> <span class="cs-v">cid</span> <span class="cs-k">FROM</span> <span class="cs-k">C</span> <span class="cs-k">WHERE</span> <span class="cs-v">term</span><span class="cs-o">=</span><span class="cs-n">5</span> <span class="cs-k">AND</span> <span class="cs-v">credit</span><span class="cs-o">&gt;</span><span class="cs-n">4</span>
   )
 );
 </code></pre>
 <p>最内层 C1，第二层 1、2、5，最外层得到林一、林二、吴五。即使子查询返回重复学号，IN 也不会把外表同一行重复输出。保留 sid 可区分同名学生。</p>
 </section><section id="g4-8"><h3>08　★★ 相关子查询与分组最高分</h3>
 <p>查高于本门课程平均分的成绩。内层用外层当前行的课号限定比较范围。理解时逐行代入，实际执行策略由优化器决定。</p>
-<pre><code class="language-sql">SELECT x.sid,x.cid,x.score FROM SC x
-WHERE x.score &gt; (SELECT AVG(y.score) FROM SC y WHERE y.cid=x.cid);
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">x</span>.<span class="cs-v">sid</span>,<span class="cs-v">x</span>.<span class="cs-v">cid</span>,<span class="cs-v">x</span>.<span class="cs-v">score</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-v">x</span>
+<span class="cs-k">WHERE</span> <span class="cs-v">x</span>.<span class="cs-v">score</span> <span class="cs-o">&gt;</span> (<span class="cs-k">SELECT</span> <span class="cs-k">AVG</span>(<span class="cs-v">y</span>.<span class="cs-v">score</span>) <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-v">y</span> <span class="cs-k">WHERE</span> <span class="cs-v">y</span>.<span class="cs-v">cid</span><span class="cs-o">=</span><span class="cs-v">x</span>.<span class="cs-v">cid</span>);
 </code></pre>
 <p>C1 的两条 90 和 C2 的 80 入选。C3 只有一人，70 等于均分，严格大于不成立。漏掉 y.cid=x.cid 就变成比较全表平均分。把大于改成等号、AVG 换成 MAX，可查每门课所有并列第一。</p>
-<pre><code class="language-sql">SELECT x.cid,x.sid,x.score FROM SC x
-WHERE x.score IS NOT NULL AND NOT EXISTS (
- SELECT 1 FROM SC y WHERE y.cid=x.cid AND y.score&gt;x.score
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">x</span>.<span class="cs-v">cid</span>,<span class="cs-v">x</span>.<span class="cs-v">sid</span>,<span class="cs-v">x</span>.<span class="cs-v">score</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-v">x</span>
+<span class="cs-k">WHERE</span> <span class="cs-v">x</span>.<span class="cs-v">score</span> <span class="cs-k">IS</span> <span class="cs-k">NOT</span> <span class="cs-k">NULL</span> <span class="cs-k">AND</span> <span class="cs-k">NOT</span> <span class="cs-k">EXISTS</span> (
+ <span class="cs-k">SELECT</span> <span class="cs-n">1</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-v">y</span> <span class="cs-k">WHERE</span> <span class="cs-v">y</span>.<span class="cs-v">cid</span><span class="cs-o">=</span><span class="cs-v">x</span>.<span class="cs-v">cid</span> <span class="cs-k">AND</span> <span class="cs-v">y</span>.<span class="cs-v">score</span><span class="cs-o">&gt;</span><span class="cs-v">x</span>.<span class="cs-v">score</span>
 );
 </code></pre>
 <p>没有更高分就属于最高分。必须排除外层 NULL，否则没有任何值能使 y.score&gt;NULL 成立，未出分者会被误判为第一。</p>
 </section><section id="g4-9"><h3>09　★★ EXISTS、NOT EXISTS 与空值陷阱</h3>
-<pre><code class="language-sql">SELECT s.sid,s.name FROM S s WHERE NOT EXISTS (
- SELECT 1 FROM SC x WHERE x.sid=s.sid
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">s</span>.<span class="cs-v">sid</span>,<span class="cs-v">s</span>.<span class="cs-v">name</span> <span class="cs-k">FROM</span> <span class="cs-v">S</span> <span class="cs-v">s</span> <span class="cs-k">WHERE</span> <span class="cs-k">NOT</span> <span class="cs-k">EXISTS</span> (
+ <span class="cs-k">SELECT</span> <span class="cs-n">1</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-v">x</span> <span class="cs-k">WHERE</span> <span class="cs-v">x</span>.<span class="cs-v">sid</span><span class="cs-o">=</span><span class="cs-v">s</span>.<span class="cs-v">sid</span>
 );
 </code></pre>
 <p>只有 4 号从未选课。EXISTS 只判断有无行，SELECT 1 和 SELECT NULL 在此效果相同。若写 SELECT COUNT(*) 且不分组，即使匹配数是 0 也会返回一行，导致 EXISTS 为真。漏掉 x.sid=s.sid 则所有学生得到同一个判断结果。</p>
@@ -3337,47 +3344,47 @@ WHERE x.score IS NOT NULL AND NOT EXISTS (
 </tr>
 </tbody>
 </table>
-<pre><code class="language-sql">SELECT sid FROM SC WHERE cid='C1' AND score &gt; ALL (
- SELECT score FROM SC WHERE cid='C2' AND score IS NOT NULL
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">sid</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-k">WHERE</span> <span class="cs-v">cid</span><span class="cs-o">=</span><span class="cs-s">'C1'</span> <span class="cs-k">AND</span> <span class="cs-v">score</span> <span class="cs-o">&gt;</span> <span class="cs-k">ALL</span> (
+ <span class="cs-k">SELECT</span> <span class="cs-v">score</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-k">WHERE</span> <span class="cs-v">cid</span><span class="cs-o">=</span><span class="cs-s">'C2'</span> <span class="cs-k">AND</span> <span class="cs-v">score</span> <span class="cs-k">IS</span> <span class="cs-k">NOT</span> <span class="cs-k">NULL</span>
 );
 </code></pre>
 <p>比较集合为 {80,60}，结果为 1、2。若不排除 NULL，90&gt;ALL(80,60,NULL) 为 UNKNOWN。空集上 ANY 为假、ALL 为真，而空集 MAX 为 NULL，因此不能无条件改写。另一个常见错误是把 &lt;&gt; ANY 当作 NOT IN。对 2 而言，2&lt;&gt;ANY(1,2) 为真。</p>
 </section><section id="g4-11"><h3>11　★★ 双重 NOT EXISTS 实现“所有”</h3>
 <p>题目要求选齐第 5 学期所有课程。先找某人缺的课程，再要求缺课集合为空。两层关联分别锁定当前学生和当前必选课程。</p>
-<pre><code class="language-sql">SELECT s.sid,s.name FROM S s
-WHERE NOT EXISTS (
- SELECT 1 FROM C c WHERE c.term=5 AND NOT EXISTS (
-  SELECT 1 FROM SC x WHERE x.sid=s.sid AND x.cid=c.cid
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">s</span>.<span class="cs-v">sid</span>,<span class="cs-v">s</span>.<span class="cs-v">name</span> <span class="cs-k">FROM</span> <span class="cs-v">S</span> <span class="cs-v">s</span>
+<span class="cs-k">WHERE</span> <span class="cs-k">NOT</span> <span class="cs-k">EXISTS</span> (
+ <span class="cs-k">SELECT</span> <span class="cs-n">1</span> <span class="cs-k">FROM</span> <span class="cs-k">C</span> <span class="cs-k">c</span> <span class="cs-k">WHERE</span> <span class="cs-k">c</span>.<span class="cs-v">term</span><span class="cs-o">=</span><span class="cs-n">5</span> <span class="cs-k">AND</span> <span class="cs-k">NOT</span> <span class="cs-k">EXISTS</span> (
+  <span class="cs-k">SELECT</span> <span class="cs-n">1</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-v">x</span> <span class="cs-k">WHERE</span> <span class="cs-v">x</span>.<span class="cs-v">sid</span><span class="cs-o">=</span><span class="cs-v">s</span>.<span class="cs-v">sid</span> <span class="cs-k">AND</span> <span class="cs-v">x</span>.<span class="cs-v">cid</span><span class="cs-o">=</span><span class="cs-k">c</span>.<span class="cs-v">cid</span>
  )
 );
 </code></pre>
 <p>1 号、2 号都选了 C1 和 C2。2 号的 C2 未出分，仍算选过。若改为全部及格，在最内层加 AND x.score&gt;=60，只剩 1 号。若指定学期无课，所有人都满足“没有缺课”。若业务要求至少存在一门目标课，再给最外层加 EXISTS 检查目标课程集。</p>
 <p>另一种写法是比较已选目标课数与目标课总数。分子也要限定学期，否则选了其他学期的课可能凑够数量。</p>
-<pre><code class="language-sql">SELECT s.sid FROM S s WHERE
- (SELECT COUNT(DISTINCT x.cid) FROM SC x
-  WHERE x.sid=s.sid AND x.cid IN (SELECT cid FROM C WHERE term=5))
- = (SELECT COUNT(*) FROM C WHERE term=5);
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">s</span>.<span class="cs-v">sid</span> <span class="cs-k">FROM</span> <span class="cs-v">S</span> <span class="cs-v">s</span> <span class="cs-k">WHERE</span>
+ (<span class="cs-k">SELECT</span> <span class="cs-k">COUNT</span>(<span class="cs-k">DISTINCT</span> <span class="cs-v">x</span>.<span class="cs-v">cid</span>) <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-v">x</span>
+  <span class="cs-k">WHERE</span> <span class="cs-v">x</span>.<span class="cs-v">sid</span><span class="cs-o">=</span><span class="cs-v">s</span>.<span class="cs-v">sid</span> <span class="cs-k">AND</span> <span class="cs-v">x</span>.<span class="cs-v">cid</span> <span class="cs-k">IN</span> (<span class="cs-k">SELECT</span> <span class="cs-v">cid</span> <span class="cs-k">FROM</span> <span class="cs-k">C</span> <span class="cs-k">WHERE</span> <span class="cs-v">term</span><span class="cs-o">=</span><span class="cs-n">5</span>))
+ <span class="cs-o">=</span> (<span class="cs-k">SELECT</span> <span class="cs-k">COUNT</span>(<span class="cs-o">*</span>) <span class="cs-k">FROM</span> <span class="cs-k">C</span> <span class="cs-k">WHERE</span> <span class="cs-v">term</span><span class="cs-o">=</span><span class="cs-n">5</span>);
 </code></pre>
 </section><section id="g4-12"><h3>12　★★ 闭卷综合练习</h3>
 <p>先用练习数据手算学号，再写 SQL。注意区分“没有不及格记录”“每门都已及格”和“至少选了一门”。</p>
 <details class="quiz"><summary>自测　查每位学生的已出分门数，包含没选课的人，怎样不用连接实现？</summary><p>在 SELECT 中使用相关标量子查询。SELECT s.sid,(SELECT COUNT(x.score) FROM SC x WHERE x.sid=s.sid) AS n FROM S s ORDER BY s.sid。结果依次是 3、1、1、0、1。</p></details><details class="quiz"><summary>自测　查至少选了一门且每门已选课都有成绩并及格的人。为什么只排除低于 60 分不够？</summary><p>NULL 不会触发小于 60 的判断。SELECT s.sid FROM S s WHERE EXISTS (SELECT 1 FROM SC x WHERE x.sid=s.sid) AND NOT EXISTS (SELECT 1 FROM SC y WHERE y.sid=s.sid AND (y.score IS NULL OR y.score&lt;60))。结果为 1、3。第一层排除未选课的 4 号。</p></details><details class="quiz"><summary>自测　怎样查 C1 的第二高不同分数，保留并列者？</summary><p>SELECT x.sid,x.score FROM SC x WHERE x.cid=&#x27;C1&#x27; AND 1=(SELECT COUNT(DISTINCT y.score) FROM SC y WHERE y.cid=x.cid AND y.score&gt;x.score)。恰有一个不同分数比它高，结果为 5 号的 50 分。直接跳过第一行会再次取到 90。</p></details><details class="quiz"><summary>自测　查同时选了 C1 和 C2 的学生，怎样用分组代替交集？</summary><p>SELECT sid FROM SC WHERE cid IN (&#x27;C1&#x27;,&#x27;C2&#x27;) GROUP BY sid HAVING COUNT(DISTINCT cid)=2。结果为 1、2。先限定课程集合，再计不同课号，不会受其他课程影响。
-</p></details></section></article><article id="c5"><small>第 5 讲　/　41 页</small><h2>连接、统计与团队奖金课堂题</h2><section id="g5-1"><h3>★★ 随堂练习第 1–2 问：三表及循环外码</h3><p>先建团队，再建员工和奖金，最后补负责人外码。假设员工当月最多一条奖金，负责人可暂缺。单个 lead_id 列表达一个团队至多一位负责人；若要求负责人必须属于该团队，需要额外约束。</p><pre>CREATE DATABASE perf;
-USE perf;
-CREATE TABLE teams(team_id INT PRIMARY KEY,team_name VARCHAR(60) NOT NULL,mission TEXT);
-CREATE TABLE staff(staff_id INT PRIMARY KEY,name VARCHAR(40) NOT NULL,
- team_id INT NOT NULL,role VARCHAR(40),skills TEXT,years_of_service INT CHECK(years_of_service&gt;=0),note TEXT,
- FOREIGN KEY(team_id) REFERENCES teams(team_id));
-CREATE TABLE bonuses(staff_id INT,bonus_year INT,bonus_month INT CHECK(bonus_month BETWEEN 1 AND 12),
- target_bonus DECIMAL(12,2),penalty DECIMAL(12,2),paid_bonus DECIMAL(12,2),remark TEXT,
- PRIMARY KEY(staff_id,bonus_year,bonus_month),FOREIGN KEY(staff_id) REFERENCES staff(staff_id));
-ALTER TABLE teams ADD lead_id INT, ADD FOREIGN KEY(lead_id) REFERENCES staff(staff_id) ON DELETE SET NULL;
-</pre><p>第 3–5 问。先有团队再有员工，最后回填负责人。下列样例中员工 10 已有奖金，若要保留历史应改用离职标记。仅在题目允许一并移除关联记录时按下列顺序做删除练习。统计题可在删除前独立测试。</p><pre>INSERT INTO teams(team_id,team_name) VALUES(2,&#x27;研发组&#x27;);
-INSERT INTO staff(staff_id,name,team_id,role) VALUES(10,&#x27;李明&#x27;,2,&#x27;Team Lead&#x27;);
-UPDATE teams SET lead_id=10 WHERE team_id=2;
-INSERT INTO bonuses VALUES(10,2023,1,1200,100,1100,NULL);
-UPDATE teams SET team_name=&#x27;数据平台组&#x27; WHERE team_id=2;
-DELETE FROM bonuses WHERE staff_id=10;
-DELETE FROM staff WHERE staff_id=10;
+</p></details></section></article><article id="c5"><small>第 5 讲　/　41 页</small><h2>连接、统计与团队奖金课堂题</h2><section id="g5-1"><h3>★★ 随堂练习第 1–2 问：三表及循环外码</h3><p>先建团队，再建员工和奖金，最后补负责人外码。假设员工当月最多一条奖金，负责人可暂缺。单个 lead_id 列表达一个团队至多一位负责人；若要求负责人必须属于该团队，需要额外约束。</p><pre><span class="cs-k">CREATE</span> <span class="cs-k">DATABASE</span> <span class="cs-v">perf</span>;
+<span class="cs-v">USE</span> <span class="cs-v">perf</span>;
+<span class="cs-k">CREATE</span> <span class="cs-k">TABLE</span> <span class="cs-f">teams</span>(<span class="cs-v">team_id</span> <span class="cs-f">INT</span> <span class="cs-k">PRIMARY</span> <span class="cs-k">KEY</span>,<span class="cs-v">team_name</span> <span class="cs-f">VARCHAR</span>(<span class="cs-n">60</span>) <span class="cs-k">NOT</span> <span class="cs-k">NULL</span>,<span class="cs-v">mission</span> <span class="cs-f">TEXT</span>);
+<span class="cs-k">CREATE</span> <span class="cs-k">TABLE</span> <span class="cs-f">staff</span>(<span class="cs-v">staff_id</span> <span class="cs-f">INT</span> <span class="cs-k">PRIMARY</span> <span class="cs-k">KEY</span>,<span class="cs-v">name</span> <span class="cs-f">VARCHAR</span>(<span class="cs-n">40</span>) <span class="cs-k">NOT</span> <span class="cs-k">NULL</span>,
+ <span class="cs-v">team_id</span> <span class="cs-f">INT</span> <span class="cs-k">NOT</span> <span class="cs-k">NULL</span>,<span class="cs-k">role</span> <span class="cs-f">VARCHAR</span>(<span class="cs-n">40</span>),<span class="cs-v">skills</span> <span class="cs-f">TEXT</span>,<span class="cs-v">years_of_service</span> <span class="cs-f">INT</span> <span class="cs-k">CHECK</span>(<span class="cs-v">years_of_service</span><span class="cs-o">&gt;</span><span class="cs-o">=</span><span class="cs-n">0</span>),<span class="cs-v">note</span> <span class="cs-f">TEXT</span>,
+ <span class="cs-k">FOREIGN</span> <span class="cs-k">KEY</span>(<span class="cs-v">team_id</span>) <span class="cs-k">REFERENCES</span> <span class="cs-f">teams</span>(<span class="cs-v">team_id</span>));
+<span class="cs-k">CREATE</span> <span class="cs-k">TABLE</span> <span class="cs-f">bonuses</span>(<span class="cs-v">staff_id</span> <span class="cs-f">INT</span>,<span class="cs-v">bonus_year</span> <span class="cs-f">INT</span>,<span class="cs-v">bonus_month</span> <span class="cs-f">INT</span> <span class="cs-k">CHECK</span>(<span class="cs-v">bonus_month</span> <span class="cs-k">BETWEEN</span> <span class="cs-n">1</span> <span class="cs-k">AND</span> <span class="cs-n">12</span>),
+ <span class="cs-v">target_bonus</span> <span class="cs-f">DECIMAL</span>(<span class="cs-n">12</span>,<span class="cs-n">2</span>),<span class="cs-v">penalty</span> <span class="cs-f">DECIMAL</span>(<span class="cs-n">12</span>,<span class="cs-n">2</span>),<span class="cs-v">paid_bonus</span> <span class="cs-f">DECIMAL</span>(<span class="cs-n">12</span>,<span class="cs-n">2</span>),<span class="cs-v">remark</span> <span class="cs-f">TEXT</span>,
+ <span class="cs-k">PRIMARY</span> <span class="cs-k">KEY</span>(<span class="cs-v">staff_id</span>,<span class="cs-v">bonus_year</span>,<span class="cs-v">bonus_month</span>),<span class="cs-k">FOREIGN</span> <span class="cs-k">KEY</span>(<span class="cs-v">staff_id</span>) <span class="cs-k">REFERENCES</span> <span class="cs-f">staff</span>(<span class="cs-v">staff_id</span>));
+<span class="cs-k">ALTER</span> <span class="cs-k">TABLE</span> <span class="cs-v">teams</span> <span class="cs-k">ADD</span> <span class="cs-v">lead_id</span> <span class="cs-f">INT</span>, <span class="cs-k">ADD</span> <span class="cs-k">FOREIGN</span> <span class="cs-k">KEY</span>(<span class="cs-v">lead_id</span>) <span class="cs-k">REFERENCES</span> <span class="cs-f">staff</span>(<span class="cs-v">staff_id</span>) <span class="cs-k">ON</span> <span class="cs-k">DELETE</span> <span class="cs-k">SET</span> <span class="cs-k">NULL</span>;
+</pre><p>第 3–5 问。先有团队再有员工，最后回填负责人。下列样例中员工 10 已有奖金，若要保留历史应改用离职标记。仅在题目允许一并移除关联记录时按下列顺序做删除练习。统计题可在删除前独立测试。</p><pre><span class="cs-k">INSERT</span> <span class="cs-k">INTO</span> <span class="cs-f">teams</span>(<span class="cs-v">team_id</span>,<span class="cs-v">team_name</span>) <span class="cs-k">VALUES</span>(<span class="cs-n">2</span>,<span class="cs-s">'研发组'</span>);
+<span class="cs-k">INSERT</span> <span class="cs-k">INTO</span> <span class="cs-f">staff</span>(<span class="cs-v">staff_id</span>,<span class="cs-v">name</span>,<span class="cs-v">team_id</span>,<span class="cs-k">role</span>) <span class="cs-k">VALUES</span>(<span class="cs-n">10</span>,<span class="cs-s">'李明'</span>,<span class="cs-n">2</span>,<span class="cs-s">'Team Lead'</span>);
+<span class="cs-k">UPDATE</span> <span class="cs-v">teams</span> <span class="cs-k">SET</span> <span class="cs-v">lead_id</span><span class="cs-o">=</span><span class="cs-n">10</span> <span class="cs-k">WHERE</span> <span class="cs-v">team_id</span><span class="cs-o">=</span><span class="cs-n">2</span>;
+<span class="cs-k">INSERT</span> <span class="cs-k">INTO</span> <span class="cs-v">bonuses</span> <span class="cs-k">VALUES</span>(<span class="cs-n">10</span>,<span class="cs-n">2023</span>,<span class="cs-n">1</span>,<span class="cs-n">1200</span>,<span class="cs-n">100</span>,<span class="cs-n">1100</span>,<span class="cs-k">NULL</span>);
+<span class="cs-k">UPDATE</span> <span class="cs-v">teams</span> <span class="cs-k">SET</span> <span class="cs-v">team_name</span><span class="cs-o">=</span><span class="cs-s">'数据平台组'</span> <span class="cs-k">WHERE</span> <span class="cs-v">team_id</span><span class="cs-o">=</span><span class="cs-n">2</span>;
+<span class="cs-k">DELETE</span> <span class="cs-k">FROM</span> <span class="cs-v">bonuses</span> <span class="cs-k">WHERE</span> <span class="cs-v">staff_id</span><span class="cs-o">=</span><span class="cs-n">10</span>;
+<span class="cs-k">DELETE</span> <span class="cs-k">FROM</span> <span class="cs-v">staff</span> <span class="cs-k">WHERE</span> <span class="cs-v">staff_id</span><span class="cs-o">=</span><span class="cs-n">10</span>;
 </pre><details class="pages"><summary>查看课件原页　1–5</summary><figure id="f5-1"><figcaption>第 5 讲　·　1 / 41 　<a target="_blank" href="原页/5/1.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第5讲第1页" src="原页/5/1.jpg"><span hidden>《数据库系统原理》
 
 第5讲 中级SQL(1)
@@ -3420,15 +3427,15 @@ l itt 9 3@m a i l. s y s u. e d u. c n
 
 7 查询每个团队在 2023 年度的最高 已发奖金（paid_bonus），每个团队给出一个值
 
-8 查询每位员工在 2023 年度的 月平均已发奖金</span></figure></details></section><section id="g5-6"><h3>★★ 第 6–8 问：读清“每个”的含义</h3><pre>SELECT s.staff_id,s.name,t.team_name,s.role
-FROM staff s JOIN teams t ON s.team_id=t.team_id WHERE s.role=&#x27;Team Lead&#x27;;
-SELECT t.team_id,MAX(b.paid_bonus) AS highest
-FROM teams t LEFT JOIN staff s ON t.team_id=s.team_id
-LEFT JOIN bonuses b ON b.staff_id=s.staff_id AND b.bonus_year=2023
-GROUP BY t.team_id;
-SELECT s.staff_id,AVG(b.paid_bonus) AS monthly_avg
-FROM staff s LEFT JOIN bonuses b ON s.staff_id=b.staff_id AND b.bonus_year=2023
-GROUP BY s.staff_id;
+8 查询每位员工在 2023 年度的 月平均已发奖金</span></figure></details></section><section id="g5-6"><h3>★★ 第 6–8 问：读清“每个”的含义</h3><pre><span class="cs-k">SELECT</span> <span class="cs-v">s</span>.<span class="cs-v">staff_id</span>,<span class="cs-v">s</span>.<span class="cs-v">name</span>,<span class="cs-v">t</span>.<span class="cs-v">team_name</span>,<span class="cs-v">s</span>.<span class="cs-k">role</span>
+<span class="cs-k">FROM</span> <span class="cs-v">staff</span> <span class="cs-v">s</span> <span class="cs-k">JOIN</span> <span class="cs-v">teams</span> <span class="cs-v">t</span> <span class="cs-k">ON</span> <span class="cs-v">s</span>.<span class="cs-v">team_id</span><span class="cs-o">=</span><span class="cs-v">t</span>.<span class="cs-v">team_id</span> <span class="cs-k">WHERE</span> <span class="cs-v">s</span>.<span class="cs-k">role</span><span class="cs-o">=</span><span class="cs-s">'Team Lead'</span>;
+<span class="cs-k">SELECT</span> <span class="cs-v">t</span>.<span class="cs-v">team_id</span>,<span class="cs-k">MAX</span>(<span class="cs-v">b</span>.<span class="cs-v">paid_bonus</span>) <span class="cs-k">AS</span> <span class="cs-v">highest</span>
+<span class="cs-k">FROM</span> <span class="cs-v">teams</span> <span class="cs-v">t</span> <span class="cs-k">LEFT</span> <span class="cs-k">JOIN</span> <span class="cs-v">staff</span> <span class="cs-v">s</span> <span class="cs-k">ON</span> <span class="cs-v">t</span>.<span class="cs-v">team_id</span><span class="cs-o">=</span><span class="cs-v">s</span>.<span class="cs-v">team_id</span>
+<span class="cs-k">LEFT</span> <span class="cs-k">JOIN</span> <span class="cs-v">bonuses</span> <span class="cs-v">b</span> <span class="cs-k">ON</span> <span class="cs-v">b</span>.<span class="cs-v">staff_id</span><span class="cs-o">=</span><span class="cs-v">s</span>.<span class="cs-v">staff_id</span> <span class="cs-k">AND</span> <span class="cs-v">b</span>.<span class="cs-v">bonus_year</span><span class="cs-o">=</span><span class="cs-n">2023</span>
+<span class="cs-k">GROUP</span> <span class="cs-k">BY</span> <span class="cs-v">t</span>.<span class="cs-v">team_id</span>;
+<span class="cs-k">SELECT</span> <span class="cs-v">s</span>.<span class="cs-v">staff_id</span>,<span class="cs-k">AVG</span>(<span class="cs-v">b</span>.<span class="cs-v">paid_bonus</span>) <span class="cs-k">AS</span> <span class="cs-v">monthly_avg</span>
+<span class="cs-k">FROM</span> <span class="cs-v">staff</span> <span class="cs-v">s</span> <span class="cs-k">LEFT</span> <span class="cs-k">JOIN</span> <span class="cs-v">bonuses</span> <span class="cs-v">b</span> <span class="cs-k">ON</span> <span class="cs-v">s</span>.<span class="cs-v">staff_id</span><span class="cs-o">=</span><span class="cs-v">b</span>.<span class="cs-v">staff_id</span> <span class="cs-k">AND</span> <span class="cs-v">b</span>.<span class="cs-v">bonus_year</span><span class="cs-o">=</span><span class="cs-n">2023</span>
+<span class="cs-k">GROUP</span> <span class="cs-k">BY</span> <span class="cs-v">s</span>.<span class="cs-v">staff_id</span>;
 </pre><p>第 6 问按角色查人，不假设角色与负责人列必然一致。后两问保留没有奖金的主体，聚合结果为空。AVG 按有非空金额的月份算，若缺失月份算 0 且固定全年，改为 COALESCE(SUM(b.paid_bonus),0)/12。最高金额与拿到最高金额的人是不同问题，后一种需回连并处理并列。</p><details class="pages"><summary>查看课件原页　6–9</summary><figure id="f5-6"><figcaption>第 5 讲　·　6 / 41 　<a target="_blank" href="原页/5/6.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第5讲第6页" src="原页/5/6.jpg"><span hidden>目录
 
 1 连接表达式 2 内连接 3 外连接 4 交叉连接 5 自连接
@@ -3755,9 +3762,9 @@ on sc.Score_range = r.Score_Requirement
 
 4 交叉连接
 
-5 自连接</span></figure></details></section><section id="g5-21"><h3>★★ 左、右、全外连接</h3><p>左连接保留左边每行，右侧未匹配列补 NULL。右连接可交换两边改写为左连接。全外连接还要补右边未匹配的行。MySQL 可用左连接 UNION ALL 右边独有的行，以下假定 a.id 非空。</p><pre>SELECT a.id,b.id FROM A a LEFT JOIN B b ON a.id=b.id
-UNION ALL
-SELECT a.id,b.id FROM A a RIGHT JOIN B b ON a.id=b.id WHERE a.id IS NULL;
+5 自连接</span></figure></details></section><section id="g5-21"><h3>★★ 左、右、全外连接</h3><p>左连接保留左边每行，右侧未匹配列补 NULL。右连接可交换两边改写为左连接。全外连接还要补右边未匹配的行。MySQL 可用左连接 UNION ALL 右边独有的行，以下假定 a.id 非空。</p><pre><span class="cs-k">SELECT</span> <span class="cs-v">a</span>.<span class="cs-v">id</span>,<span class="cs-v">b</span>.<span class="cs-v">id</span> <span class="cs-k">FROM</span> <span class="cs-v">A</span> <span class="cs-v">a</span> <span class="cs-k">LEFT</span> <span class="cs-k">JOIN</span> <span class="cs-v">B</span> <span class="cs-v">b</span> <span class="cs-k">ON</span> <span class="cs-v">a</span>.<span class="cs-v">id</span><span class="cs-o">=</span><span class="cs-v">b</span>.<span class="cs-v">id</span>
+<span class="cs-k">UNION</span> <span class="cs-k">ALL</span>
+<span class="cs-k">SELECT</span> <span class="cs-v">a</span>.<span class="cs-v">id</span>,<span class="cs-v">b</span>.<span class="cs-v">id</span> <span class="cs-k">FROM</span> <span class="cs-v">A</span> <span class="cs-v">a</span> <span class="cs-k">RIGHT</span> <span class="cs-k">JOIN</span> <span class="cs-v">B</span> <span class="cs-v">b</span> <span class="cs-k">ON</span> <span class="cs-v">a</span>.<span class="cs-v">id</span><span class="cs-o">=</span><span class="cs-v">b</span>.<span class="cs-v">id</span> <span class="cs-k">WHERE</span> <span class="cs-v">a</span>.<span class="cs-v">id</span> <span class="cs-k">IS</span> <span class="cs-k">NULL</span>;
 </pre><p>筛选右表的条件放 ON 决定谁算匹配，放 WHERE 决定连接后谁能留下。统计无匹配时 COUNT(*) 数补空行，COUNT(右侧非空键) 才得 0。</p><details class="pages"><summary>查看课件原页　21–30</summary><figure id="f5-21"><figcaption>第 5 讲　·　21 / 41 　<a target="_blank" href="原页/5/21.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第5讲第21页" src="原页/5/21.jpg"><span hidden>• 含义：
 
 • 在内连接中，只把两个表中满足条件的行显示出来。
@@ -4050,12 +4057,12 @@ cross join Major_Info m
 
 4 交叉连接
 
-5 自连接</span></figure></details></section><section id="g5-35"><h3>★★ 查询综合补充</h3><p>书写 SELECT、FROM、WHERE、GROUP BY、HAVING、ORDER BY、LIMIT。理解时从 FROM/JOIN 开始，WHERE 过滤行，分组后 HAVING 过滤组，再选择列、去重、排序和截取。LIKE 的 % 匹配任意长度，_ 匹配一个字符，BETWEEN 两端都含。AND 优先于 OR，混用加括号。</p><pre>SELECT sid,AVG(score) AS mean_score FROM SC
-WHERE score IS NOT NULL GROUP BY sid
-HAVING COUNT(*)&gt;=2 AND AVG(score)&gt;=80 ORDER BY mean_score DESC,sid;
-</pre><p>IN 测试集合成员，EXISTS 测试是否有行。NOT IN 子查询含 NULL 时可能产生 UNKNOWN。查一门也没选的学生可用相关子查询。查选齐全部课在外层再套一次不存在。</p><pre>SELECT s.sid FROM S s WHERE NOT EXISTS
- (SELECT 1 FROM C c WHERE NOT EXISTS
- (SELECT 1 FROM SC x WHERE x.sid=s.sid AND x.cid=c.cid));
+5 自连接</span></figure></details></section><section id="g5-35"><h3>★★ 查询综合补充</h3><p>书写 SELECT、FROM、WHERE、GROUP BY、HAVING、ORDER BY、LIMIT。理解时从 FROM/JOIN 开始，WHERE 过滤行，分组后 HAVING 过滤组，再选择列、去重、排序和截取。LIKE 的 % 匹配任意长度，_ 匹配一个字符，BETWEEN 两端都含。AND 优先于 OR，混用加括号。</p><pre><span class="cs-k">SELECT</span> <span class="cs-v">sid</span>,<span class="cs-k">AVG</span>(<span class="cs-v">score</span>) <span class="cs-k">AS</span> <span class="cs-v">mean_score</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span>
+<span class="cs-k">WHERE</span> <span class="cs-v">score</span> <span class="cs-k">IS</span> <span class="cs-k">NOT</span> <span class="cs-k">NULL</span> <span class="cs-k">GROUP</span> <span class="cs-k">BY</span> <span class="cs-v">sid</span>
+<span class="cs-k">HAVING</span> <span class="cs-k">COUNT</span>(<span class="cs-o">*</span>)<span class="cs-o">&gt;</span><span class="cs-o">=</span><span class="cs-n">2</span> <span class="cs-k">AND</span> <span class="cs-k">AVG</span>(<span class="cs-v">score</span>)<span class="cs-o">&gt;</span><span class="cs-o">=</span><span class="cs-n">80</span> <span class="cs-k">ORDER</span> <span class="cs-k">BY</span> <span class="cs-v">mean_score</span> <span class="cs-k">DESC</span>,<span class="cs-v">sid</span>;
+</pre><p>IN 测试集合成员，EXISTS 测试是否有行。NOT IN 子查询含 NULL 时可能产生 UNKNOWN。查一门也没选的学生可用相关子查询。查选齐全部课在外层再套一次不存在。</p><pre><span class="cs-k">SELECT</span> <span class="cs-v">s</span>.<span class="cs-v">sid</span> <span class="cs-k">FROM</span> <span class="cs-v">S</span> <span class="cs-v">s</span> <span class="cs-k">WHERE</span> <span class="cs-k">NOT</span> <span class="cs-k">EXISTS</span>
+ (<span class="cs-k">SELECT</span> <span class="cs-n">1</span> <span class="cs-k">FROM</span> <span class="cs-k">C</span> <span class="cs-k">c</span> <span class="cs-k">WHERE</span> <span class="cs-k">NOT</span> <span class="cs-k">EXISTS</span>
+ (<span class="cs-k">SELECT</span> <span class="cs-n">1</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-v">x</span> <span class="cs-k">WHERE</span> <span class="cs-v">x</span>.<span class="cs-v">sid</span><span class="cs-o">=</span><span class="cs-v">s</span>.<span class="cs-v">sid</span> <span class="cs-k">AND</span> <span class="cs-v">x</span>.<span class="cs-v">cid</span><span class="cs-o">=</span><span class="cs-k">c</span>.<span class="cs-v">cid</span>));
 </pre><details class="quiz"><summary>自测　 同团队两人分别有 2、3 条奖金记录。连接后 COUNT(staff_id) 能统计人数吗？</summary><p>不能。限定列所属表后普通计数仍可能得到 5，应按统计口径使用 COUNT(DISTINCT b.staff_id) 得到 2。</p></details><details class="pages"><summary>查看课件原页　35–41</summary><figure id="f5-35"><figcaption>第 5 讲　·　35 / 41 　<a target="_blank" href="原页/5/35.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第5讲第35页" src="原页/5/35.jpg"><span hidden>含义：
 
 将同一个表的不同行连接起来。
@@ -4126,9 +4133,9 @@ and sc2.CID=3</span></figure><figure id="f5-39"><figcaption>第 5 讲　·　39 
 
 34/34</span></figure><figure id="f5-41"><figcaption>第 5 讲　·　41 / 41 　<a target="_blank" href="原页/5/41.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第5讲第41页" src="原页/5/41.jpg"><span hidden>Thanks！
 
-Q &amp; A</span></figure></details></section></article><article id="c6"><small>第 6 讲　/　59 页</small><h2>视图、完整性与授权</h2><section id="g6-1"><h3>★ 视图定义与作用</h3><p>普通视图保存查询定义，读取时从基表计算。可限制列、限制行、封装连接和提供稳定接口。视图若用于权限隔离，还应检查用户有无绕过视图直接访问基表的权限。</p><pre>CREATE VIEW Passed(sid,cid,score) AS
- SELECT sid,cid,score FROM SC WHERE score&gt;=60 WITH CHECK OPTION;
-SELECT * FROM Passed WHERE cid=&#x27;C1&#x27;;
+Q &amp; A</span></figure></details></section></article><article id="c6"><small>第 6 讲　/　59 页</small><h2>视图、完整性与授权</h2><section id="g6-1"><h3>★ 视图定义与作用</h3><p>普通视图保存查询定义，读取时从基表计算。可限制列、限制行、封装连接和提供稳定接口。视图若用于权限隔离，还应检查用户有无绕过视图直接访问基表的权限。</p><pre><span class="cs-k">CREATE</span> <span class="cs-k">VIEW</span> <span class="cs-f">Passed</span>(<span class="cs-v">sid</span>,<span class="cs-v">cid</span>,<span class="cs-v">score</span>) <span class="cs-k">AS</span>
+ <span class="cs-k">SELECT</span> <span class="cs-v">sid</span>,<span class="cs-v">cid</span>,<span class="cs-v">score</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-k">WHERE</span> <span class="cs-v">score</span><span class="cs-o">&gt;</span><span class="cs-o">=</span><span class="cs-n">60</span> <span class="cs-k">WITH</span> <span class="cs-k">CHECK</span> <span class="cs-k">OPTION</span>;
+<span class="cs-k">SELECT</span> <span class="cs-o">*</span> <span class="cs-k">FROM</span> <span class="cs-v">Passed</span> <span class="cs-k">WHERE</span> <span class="cs-v">cid</span><span class="cs-o">=</span><span class="cs-s">'C1'</span>;
 </pre><details class="pages"><summary>查看课件原页　1–10</summary><figure id="f6-1"><figcaption>第 6 讲　·　1 / 59 　<a target="_blank" href="原页/6/1.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第6讲第1页" src="原页/6/1.jpg"><span hidden>《数据库系统原理》
 
 第6讲 中级SQL(2)
@@ -4919,12 +4926,12 @@ Priv_type参数表示新用户的权限; Database.table新用户的权限范围�
 
 使用自己的权限
 
-33/54</span></figure></details></section><section id="g6-38"><h3>★ 账号生命周期与授权语句</h3><pre>CREATE USER &#x27;reader&#x27;@&#x27;localhost&#x27; IDENTIFIED BY &#x27;示例口令请替换&#x27;;
-GRANT SELECT ON school.Passed TO &#x27;reader&#x27;@&#x27;localhost&#x27;;
-GRANT UPDATE(score) ON school.SC TO &#x27;reader&#x27;@&#x27;localhost&#x27;;
-SHOW GRANTS FOR &#x27;reader&#x27;@&#x27;localhost&#x27;;
-REVOKE UPDATE(score) ON school.SC FROM &#x27;reader&#x27;@&#x27;localhost&#x27;;
-DROP USER &#x27;reader&#x27;@&#x27;localhost&#x27;;
+33/54</span></figure></details></section><section id="g6-38"><h3>★ 账号生命周期与授权语句</h3><pre><span class="cs-k">CREATE</span> <span class="cs-k">USER</span> <span class="cs-s">'reader'</span><span class="cs-o">@</span><span class="cs-s">'localhost'</span> <span class="cs-v">IDENTIFIED</span> <span class="cs-k">BY</span> <span class="cs-s">'示例口令请替换'</span>;
+<span class="cs-k">GRANT</span> <span class="cs-k">SELECT</span> <span class="cs-k">ON</span> <span class="cs-v">school</span>.<span class="cs-v">Passed</span> <span class="cs-k">TO</span> <span class="cs-s">'reader'</span><span class="cs-o">@</span><span class="cs-s">'localhost'</span>;
+<span class="cs-k">GRANT</span> <span class="cs-k">UPDATE</span>(<span class="cs-v">score</span>) <span class="cs-k">ON</span> <span class="cs-v">school</span>.<span class="cs-v">SC</span> <span class="cs-k">TO</span> <span class="cs-s">'reader'</span><span class="cs-o">@</span><span class="cs-s">'localhost'</span>;
+<span class="cs-k">SHOW</span> <span class="cs-v">GRANTS</span> <span class="cs-k">FOR</span> <span class="cs-s">'reader'</span><span class="cs-o">@</span><span class="cs-s">'localhost'</span>;
+<span class="cs-k">REVOKE</span> <span class="cs-k">UPDATE</span>(<span class="cs-v">score</span>) <span class="cs-k">ON</span> <span class="cs-v">school</span>.<span class="cs-v">SC</span> <span class="cs-k">FROM</span> <span class="cs-s">'reader'</span><span class="cs-o">@</span><span class="cs-s">'localhost'</span>;
+<span class="cs-k">DROP</span> <span class="cs-k">USER</span> <span class="cs-s">'reader'</span><span class="cs-o">@</span><span class="cs-s">'localhost'</span>;
 </pre><p>授权用 TO，回收用 FROM。*.* 表示全局，school.* 表示库内对象。WITH GRANT OPTION 允许在对应范围内转授已有权限。回收某一层授权后，还要检查是否从更大范围或其他角色获得相同权限。</p><details class="quiz"><summary>自测　 对按院系汇总人数的视图执行 UPDATE 把人数改成 30，为什么通常不允许？</summary><p>汇总行无法唯一对应要增删或修改的学生记录，系统无法从结果推断具体基表操作。</p></details><details class="pages"><summary>查看课件原页　38–59</summary><figure id="f6-38"><figcaption>第 6 讲　·　38 / 59 　<a target="_blank" href="原页/6/38.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第6讲第38页" src="原页/6/38.jpg"><span hidden>3 SQL用户和授权
 
 ◼ 3.2 新建普通用户
@@ -9857,18 +9864,18 @@ MYSQL_RES *res = mysql_store_result(conn);
 
 6 综合应用与小结
 
-35/85</span></figure></details></section><section id="g10-32"><h3>★★ 查询操作的生命周期</h3><pre>MYSQL *db = mysql_init(NULL);
-/* 连接成功后执行以下片段 */
-if (mysql_query(db, &quot;SELECT sid,name FROM S&quot;) == 0) {
-    MYSQL_RES *res = mysql_store_result(db);
-    if (res) {
-        MYSQL_ROW row;
-        while ((row=mysql_fetch_row(res)) != NULL)
-            printf(&quot;%s\n&quot;,row[1] ? row[1] : &quot;NULL&quot;);
-        mysql_free_result(res);
+35/85</span></figure></details></section><section id="g10-32"><h3>★★ 查询操作的生命周期</h3><pre><span class="cs-v">MYSQL</span> <span class="cs-o">*</span><span class="cs-v">db</span> <span class="cs-o">=</span> <span class="cs-f">mysql_init</span>(<span class="cs-f">NULL</span>);
+<span class="cs-c">/* 连接成功后执行以下片段 */</span>
+<span class="cs-k">if</span> (<span class="cs-f">mysql_query</span>(<span class="cs-v">db</span>, <span class="cs-s">"</span><span class="cs-s">SELECT sid,name FROM S</span><span class="cs-s">"</span>) <span class="cs-o">=</span><span class="cs-o">=</span> <span class="cs-n">0</span>) {
+    <span class="cs-v">MYSQL_RES</span> <span class="cs-o">*</span><span class="cs-v">res</span> <span class="cs-o">=</span> <span class="cs-f">mysql_store_result</span>(<span class="cs-v">db</span>);
+    <span class="cs-k">if</span> (<span class="cs-v">res</span>) {
+        <span class="cs-v">MYSQL_ROW</span> <span class="cs-v">row</span>;
+        <span class="cs-k">while</span> ((<span class="cs-v">row</span><span class="cs-o">=</span><span class="cs-f">mysql_fetch_row</span>(<span class="cs-v">res</span>)) <span class="cs-o">!</span><span class="cs-o">=</span> <span class="cs-f">NULL</span>)
+            <span class="cs-f">printf</span>(<span class="cs-s">"</span><span class="cs-s">%s</span><span class="cs-s">\n</span><span class="cs-s">"</span>,<span class="cs-v">row</span>[<span class="cs-n">1</span>] <span class="cs-o">?</span> <span class="cs-v">row</span>[<span class="cs-n">1</span>] <span class="cs-o">:</span> <span class="cs-s">"</span><span class="cs-s">NULL</span><span class="cs-s">"</span>);
+        <span class="cs-f">mysql_free_result</span>(<span class="cs-v">res</span>);
     }
 }
-mysql_close(db);
+<span class="cs-f">mysql_close</span>(<span class="cs-v">db</span>);
 </pre><p>示意片段省略连接参数和报错分支。mysql_num_fields 看列数，mysql_num_rows 看已缓冲结果的行数。行指针为空表示读取结束或异常，某列指针为空表示该字段为 SQL NULL。成功但无匹配的 SELECT 仍有结果集。释放结果集后不能继续使用其中的行指针。</p><details class="pages"><summary>查看课件原页　32–49</summary><figure id="f10-32"><figcaption>第 10 讲　·　32 / 81 　<a target="_blank" href="原页/10/32.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第10讲第32页" src="原页/10/32.jpg"><span hidden>3 数据查询操作
 
 36/85
@@ -12164,9 +12171,9 @@ CURRENT_USER() 返回当前用户
 
 DATABASE() 返回当前数据库名
 
-10/53</span></figure></details></section><section id="g12-11"><h3>★ 自定义函数</h3><p>函数声明参数和 RETURNS 类型，通过 RETURN 返回一个值，可嵌入表达式。确定性表示相同输入得到相同结果。注意区分声明返回类型的 RETURNS 与执行返回的 RETURN。</p><pre>CREATE FUNCTION grade(v DECIMAL(5,2)) RETURNS VARCHAR(8) DETERMINISTIC
-RETURN CASE WHEN v IS NULL THEN &#x27;未出分&#x27; WHEN v&gt;=60 THEN &#x27;及格&#x27; ELSE &#x27;不及格&#x27; END;
-SELECT sid,grade(score) FROM SC;
+10/53</span></figure></details></section><section id="g12-11"><h3>★ 自定义函数</h3><p>函数声明参数和 RETURNS 类型，通过 RETURN 返回一个值，可嵌入表达式。确定性表示相同输入得到相同结果。注意区分声明返回类型的 RETURNS 与执行返回的 RETURN。</p><pre><span class="cs-k">CREATE</span> <span class="cs-k">FUNCTION</span> <span class="cs-f">grade</span>(<span class="cs-v">v</span> <span class="cs-f">DECIMAL</span>(<span class="cs-n">5</span>,<span class="cs-n">2</span>)) <span class="cs-k">RETURNS</span> <span class="cs-f">VARCHAR</span>(<span class="cs-n">8</span>) <span class="cs-k">DETERMINISTIC</span>
+<span class="cs-k">RETURN</span> <span class="cs-k">CASE</span> <span class="cs-k">WHEN</span> <span class="cs-v">v</span> <span class="cs-k">IS</span> <span class="cs-k">NULL</span> <span class="cs-k">THEN</span> <span class="cs-s">'未出分'</span> <span class="cs-k">WHEN</span> <span class="cs-v">v</span><span class="cs-o">&gt;</span><span class="cs-o">=</span><span class="cs-n">60</span> <span class="cs-k">THEN</span> <span class="cs-s">'及格'</span> <span class="cs-k">ELSE</span> <span class="cs-s">'不及格'</span> <span class="cs-k">END</span>;
+<span class="cs-k">SELECT</span> <span class="cs-v">sid</span>,<span class="cs-f">grade</span>(<span class="cs-v">score</span>) <span class="cs-k">FROM</span> <span class="cs-v">SC</span>;
 </pre><details class="pages"><summary>查看课件原页　11–15</summary><figure id="f12-11"><figcaption>第 12 讲　·　11 / 55 　<a target="_blank" href="原页/12/11.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第12讲第11页" src="原页/12/11.jpg"><span hidden>1 函数
 
 ◼ 1.2 自定义函数
@@ -12287,10 +12294,10 @@ select SNo, Score, score_grade(score) as grade from score_info
 
 1 函数
 
-2 存储过程</span></figure></details></section><section id="g12-16"><h3>★★ 存储过程与参数</h3><p>过程使用 CALL，IN 传入，OUT 传出，INOUT 先读入再写回。SELECT ... INTO 把查询值放入变量，注意结果必须符合预期行数。聚合 COUNT 可让无匹配时也有一行结果。</p><pre>CREATE PROCEDURE count_sc(IN p_sid INT,OUT n INT)
-SELECT COUNT(score) INTO n FROM SC WHERE sid=p_sid;
-CALL count_sc(1,@n);
-SELECT @n;
+2 存储过程</span></figure></details></section><section id="g12-16"><h3>★★ 存储过程与参数</h3><p>过程使用 CALL，IN 传入，OUT 传出，INOUT 先读入再写回。SELECT ... INTO 把查询值放入变量，注意结果必须符合预期行数。聚合 COUNT 可让无匹配时也有一行结果。</p><pre><span class="cs-k">CREATE</span> <span class="cs-k">PROCEDURE</span> <span class="cs-f">count_sc</span>(<span class="cs-k">IN</span> <span class="cs-v">p_sid</span> <span class="cs-f">INT</span>,<span class="cs-k">OUT</span> <span class="cs-v">n</span> <span class="cs-f">INT</span>)
+<span class="cs-k">SELECT</span> <span class="cs-k">COUNT</span>(<span class="cs-v">score</span>) <span class="cs-k">INTO</span> <span class="cs-v">n</span> <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-k">WHERE</span> <span class="cs-v">sid</span><span class="cs-o">=</span><span class="cs-v">p_sid</span>;
+<span class="cs-k">CALL</span> <span class="cs-f">count_sc</span>(<span class="cs-n">1</span>,<span class="cs-o">@</span><span class="cs-v">n</span>);
+<span class="cs-k">SELECT</span> <span class="cs-o">@</span><span class="cs-v">n</span>;
 </pre><details class="pages"><summary>查看课件原页　16–21</summary><figure id="f12-16"><figcaption>第 12 讲　·　16 / 55 　<a target="_blank" href="原页/12/16.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第12讲第16页" src="原页/12/16.jpg"><span hidden>2 存储过程
 
 ▪ 概念
@@ -12443,17 +12450,17 @@ END
 
 BEGIN…END之内每个语句都必须用分号（；）来结尾。
 
-21/53</span></figure></details></section><section id="g12-22"><h3>★ 控制流和循环</h3><p>BEGIN 与 END 包围复合语句，DECLARE 局部变量放在可执行语句前，SET 赋值。IF ... ELSEIF ... ELSE ... END IF 做条件分支。WHILE 先判断，REPEAT 先执行再检查 UNTIL，LOOP 常配合 LEAVE 跳出，ITERATE 进入下一轮。DELIMITER 是客户端处理分隔符的命令。</p><pre>DELIMITER //
-CREATE PROCEDURE sum_n(IN n INT, OUT total INT)
-BEGIN
-  DECLARE i INT DEFAULT 1;
-  SET total=0;
-  WHILE i&lt;=n DO
-    SET total=total+i;
-    SET i=i+1;
-  END WHILE;
-END//
-DELIMITER ;
+21/53</span></figure></details></section><section id="g12-22"><h3>★ 控制流和循环</h3><p>BEGIN 与 END 包围复合语句，DECLARE 局部变量放在可执行语句前，SET 赋值。IF ... ELSEIF ... ELSE ... END IF 做条件分支。WHILE 先判断，REPEAT 先执行再检查 UNTIL，LOOP 常配合 LEAVE 跳出，ITERATE 进入下一轮。DELIMITER 是客户端处理分隔符的命令。</p><pre><span class="cs-k">DELIMITER</span> <span class="cs-o">/</span><span class="cs-o">/</span>
+<span class="cs-k">CREATE</span> <span class="cs-k">PROCEDURE</span> <span class="cs-f">sum_n</span>(<span class="cs-k">IN</span> <span class="cs-v">n</span> <span class="cs-f">INT</span>, <span class="cs-k">OUT</span> <span class="cs-v">total</span> <span class="cs-f">INT</span>)
+<span class="cs-k">BEGIN</span>
+  <span class="cs-k">DECLARE</span> <span class="cs-v">i</span> <span class="cs-f">INT</span> <span class="cs-k">DEFAULT</span> <span class="cs-n">1</span>;
+  <span class="cs-k">SET</span> <span class="cs-v">total</span><span class="cs-o">=</span><span class="cs-n">0</span>;
+  <span class="cs-v">WHILE</span> <span class="cs-v">i</span><span class="cs-o">&lt;</span><span class="cs-o">=</span><span class="cs-v">n</span> <span class="cs-k">DO</span>
+    <span class="cs-k">SET</span> <span class="cs-v">total</span><span class="cs-o">=</span><span class="cs-v">total</span><span class="cs-o">+</span><span class="cs-v">i</span>;
+    <span class="cs-k">SET</span> <span class="cs-v">i</span><span class="cs-o">=</span><span class="cs-v">i</span><span class="cs-o">+</span><span class="cs-n">1</span>;
+  <span class="cs-k">END</span> <span class="cs-v">WHILE</span>;
+<span class="cs-k">END</span><span class="cs-o">/</span><span class="cs-o">/</span>
+<span class="cs-k">DELIMITER</span> ;
 </pre><details class="pages"><summary>查看课件原页　22–32</summary><figure id="f12-22"><figcaption>第 12 讲　·　22 / 55 　<a target="_blank" href="原页/12/22.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第12讲第22页" src="原页/12/22.jpg"><span hidden>2 存储过程
 
 ◼ 2.3 控制结构
@@ -12948,9 +12955,9 @@ DML触发器的用途
 
 3.3 DML触发器
 
-38/53</span></figure></details></section><section id="g12-40"><h3>★★ 日志与余额案例</h3><pre>CREATE TRIGGER log_score AFTER UPDATE ON SC FOR EACH ROW
-INSERT INTO score_log(sid,cid,old_score,new_score)
-VALUES(OLD.sid,OLD.cid,OLD.score,NEW.score);
+38/53</span></figure></details></section><section id="g12-40"><h3>★★ 日志与余额案例</h3><pre><span class="cs-k">CREATE</span> <span class="cs-k">TRIGGER</span> <span class="cs-v">log_score</span> <span class="cs-k">AFTER</span> <span class="cs-k">UPDATE</span> <span class="cs-k">ON</span> <span class="cs-v">SC</span> <span class="cs-k">FOR</span> <span class="cs-k">EACH</span> <span class="cs-k">ROW</span>
+<span class="cs-k">INSERT</span> <span class="cs-k">INTO</span> <span class="cs-f">score_log</span>(<span class="cs-v">sid</span>,<span class="cs-v">cid</span>,<span class="cs-v">old_score</span>,<span class="cs-v">new_score</span>)
+<span class="cs-k">VALUES</span>(<span class="cs-k">OLD</span>.<span class="cs-v">sid</span>,<span class="cs-k">OLD</span>.<span class="cs-v">cid</span>,<span class="cs-k">OLD</span>.<span class="cs-v">score</span>,<span class="cs-k">NEW</span>.<span class="cs-v">score</span>);
 </pre><p>假定日志表已建。若只记录成绩确实改变的操作，可在复合主体中判断 NOT (OLD.score &lt;=&gt; NEW.score)，该比较能处理两侧空值。删除日志取 OLD，新增日志取 NEW。</p><p>银行卡交易例中，先确定交易类型和金额，再定位账户。存款加余额，取款减余额。若能修改原交易，需先撤销旧影响，再应用新影响。应用和触发器重复更新余额会导致重复记账。</p><details class="quiz"><summary>自测　 n=0 时，先执行一次再检查的循环与上述 WHILE 有何不同？</summary><p>WHILE 初始条件不成立，直接返回 0。把相同语句机械移入 REPEAT 会先加一次 1，应先处理边界。</p></details><details class="pages"><summary>查看课件原页　40–55</summary><figure id="f12-40"><figcaption>第 12 讲　·　40 / 55 　<a target="_blank" href="原页/12/40.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第12讲第40页" src="原页/12/40.jpg"><span hidden>3 触发器
 
 触发器语法
@@ -14339,9 +14346,9 @@ q 小结
 
 Thanks！
 
-Q &amp; A</span></figure></details></section></article><article id="c14"><small>第 14 讲　/　90 页</small><h2>索引、B+ 树与动态散列</h2><section id="g14-1"><h3>★ 索引的用途和 SQL 操作</h3><p>索引项由搜索键值与定位信息组成。搜索键不一定是候选码。查找先在较小索引中确定位置，再按需读取数据。代价包括索引空间、写入维护和可能的随机回表。</p><pre>CREATE INDEX ix_sc_course_score ON SC(cid,score);
-CREATE UNIQUE INDEX ix_s_email ON S(email);
-DROP INDEX ix_sc_course_score ON SC;
+Q &amp; A</span></figure></details></section></article><article id="c14"><small>第 14 讲　/　90 页</small><h2>索引、B+ 树与动态散列</h2><section id="g14-1"><h3>★ 索引的用途和 SQL 操作</h3><p>索引项由搜索键值与定位信息组成。搜索键不一定是候选码。查找先在较小索引中确定位置，再按需读取数据。代价包括索引空间、写入维护和可能的随机回表。</p><pre><span class="cs-k">CREATE</span> <span class="cs-k">INDEX</span> <span class="cs-v">ix_sc_course_score</span> <span class="cs-k">ON</span> <span class="cs-f">SC</span>(<span class="cs-v">cid</span>,<span class="cs-v">score</span>);
+<span class="cs-k">CREATE</span> <span class="cs-k">UNIQUE</span> <span class="cs-k">INDEX</span> <span class="cs-v">ix_s_email</span> <span class="cs-k">ON</span> <span class="cs-f">S</span>(<span class="cs-v">email</span>);
+<span class="cs-k">DROP</span> <span class="cs-k">INDEX</span> <span class="cs-v">ix_sc_course_score</span> <span class="cs-k">ON</span> <span class="cs-v">SC</span>;
 </pre><p>联合有序索引先按 cid 再按 score 排列。固定 cid 后查分数区间可利用这段顺序。只按 score 查时，相同分数可能分布在多个 cid 段。唯一索引示例假定 S 有 email 列。</p><details class="pages"><summary>查看课件原页　1–12</summary><figure id="f14-1"><figcaption>第 14 讲　·　1 / 90 　<a target="_blank" href="原页/14/1.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第14讲第1页" src="原页/14/1.jpg"><span hidden>博學 審問 慎思 明辨 篤行
 
 中山大学 软件工程学院
@@ -15978,11 +15985,11 @@ q 要点概括
 
 •注意叶子结点之间链接关系的调整。
 
-64</span></figure></details></section><section id="g14-65"><h3>★★ 第 65 页作业手算</h3><p>原树根 [15]，内部 [7] 和 [26]，叶最多 3 键、至少 2 键。以下竖线分隔相邻叶。</p><pre>原树   [2 3 5] | [7 10 13] | [15 20 23] | [26 29 40]
-插24   [2 3 5] | [7 10 13] | [15 20] | [23 24] | [26 29 40]
-插25   [2 3 5] | [7 10 13] | [15 20] | [23 24 25] | [26 29 40]
-</pre><p>插入 24 触发分裂，把 23 复制到右父，变为 [23 26]。25 不再分裂。根仍为 [15]。第二问重新从原树出发。</p><pre>删10   [2 3 5] | [7 13] | [15 20 23] | [26 29 40]
-删7    [2 3] | [5 13] | [15 20 23] | [26 29 40]
+64</span></figure></details></section><section id="g14-65"><h3>★★ 第 65 页作业手算</h3><p>原树根 [15]，内部 [7] 和 [26]，叶最多 3 键、至少 2 键。以下竖线分隔相邻叶。</p><pre>原树   [<span class="cs-n">2</span> <span class="cs-n">3</span> <span class="cs-n">5</span>] <span class="cs-o">|</span> [<span class="cs-n">7</span> <span class="cs-n">10</span> <span class="cs-n">13</span>] <span class="cs-o">|</span> [<span class="cs-n">15</span> <span class="cs-n">20</span> <span class="cs-n">23</span>] <span class="cs-o">|</span> [<span class="cs-n">26</span> <span class="cs-n">29</span> <span class="cs-n">40</span>]
+插<span class="cs-n">24</span>   [<span class="cs-n">2</span> <span class="cs-n">3</span> <span class="cs-n">5</span>] <span class="cs-o">|</span> [<span class="cs-n">7</span> <span class="cs-n">10</span> <span class="cs-n">13</span>] <span class="cs-o">|</span> [<span class="cs-n">15</span> <span class="cs-n">20</span>] <span class="cs-o">|</span> [<span class="cs-n">23</span> <span class="cs-n">24</span>] <span class="cs-o">|</span> [<span class="cs-n">26</span> <span class="cs-n">29</span> <span class="cs-n">40</span>]
+插<span class="cs-n">25</span>   [<span class="cs-n">2</span> <span class="cs-n">3</span> <span class="cs-n">5</span>] <span class="cs-o">|</span> [<span class="cs-n">7</span> <span class="cs-n">10</span> <span class="cs-n">13</span>] <span class="cs-o">|</span> [<span class="cs-n">15</span> <span class="cs-n">20</span>] <span class="cs-o">|</span> [<span class="cs-n">23</span> <span class="cs-n">24</span> <span class="cs-n">25</span>] <span class="cs-o">|</span> [<span class="cs-n">26</span> <span class="cs-n">29</span> <span class="cs-n">40</span>]
+</pre><p>插入 24 触发分裂，把 23 复制到右父，变为 [23 26]。25 不再分裂。根仍为 [15]。第二问重新从原树出发。</p><pre>删<span class="cs-n">10</span>   [<span class="cs-n">2</span> <span class="cs-n">3</span> <span class="cs-n">5</span>] <span class="cs-o">|</span> [<span class="cs-n">7</span> <span class="cs-n">13</span>] <span class="cs-o">|</span> [<span class="cs-n">15</span> <span class="cs-n">20</span> <span class="cs-n">23</span>] <span class="cs-o">|</span> [<span class="cs-n">26</span> <span class="cs-n">29</span> <span class="cs-n">40</span>]
+删<span class="cs-n">7</span>    [<span class="cs-n">2</span> <span class="cs-n">3</span>] <span class="cs-o">|</span> [<span class="cs-n">5</span> <span class="cs-n">13</span>] <span class="cs-o">|</span> [<span class="cs-n">15</span> <span class="cs-n">20</span> <span class="cs-n">23</span>] <span class="cs-o">|</span> [<span class="cs-n">26</span> <span class="cs-n">29</span> <span class="cs-n">40</span>]
 </pre><p>删 7 后只剩 13，左兄弟借出最大值 5，左父改为 [5]，右父 [26] 和根 [15] 不变。</p><details class="pages"><summary>查看课件原页　65–67</summary><figure id="f14-65"><figcaption>第 14 讲　·　65 / 90 　<a target="_blank" href="原页/14/65.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第14讲第65页" src="原页/14/65.jpg"><span hidden>65
 
 B+树（B+ Tree）作业
@@ -19669,8 +19676,8 @@ DBMS核
 
 心技术
 
-12</span></figure></details></section><section id="g17-13"><h3>★★ 查询树手算</h3><p>以借阅者、借阅记录、图书为例。先把 FROM 中各表作为叶子，WHERE 写成选择，SELECT 写成根部投影。把日期条件下推到借阅记录，把借阅卡号和图书号相等条件变成连接。各侧保留输出列和后续连接列。选择减少行，投影减少列。</p><pre>原式 π姓名(σ系=&#x27;计算机&#x27; AND 分数≥90 AND S.学号=SC.学号(S×SC))
-改写 π姓名(π学号,姓名(σ系=&#x27;计算机&#x27;(S)) ⋈ π学号(σ分数≥90(SC)))
+12</span></figure></details></section><section id="g17-13"><h3>★★ 查询树手算</h3><p>以借阅者、借阅记录、图书为例。先把 FROM 中各表作为叶子，WHERE 写成选择，SELECT 写成根部投影。把日期条件下推到借阅记录，把借阅卡号和图书号相等条件变成连接。各侧保留输出列和后续连接列。选择减少行，投影减少列。</p><pre>原式 <span class="cs-t">π</span>姓名(<span class="cs-t">σ</span>系<span class="cs-o">=</span><span class="cs-s">'计算机'</span> <span class="cs-k">AND</span> 分数≥<span class="cs-n">90</span> <span class="cs-k">AND</span> <span class="cs-t">S</span>.学号<span class="cs-o">=</span><span class="cs-t">SC</span>.学号(<span class="cs-t">S</span>×<span class="cs-t">SC</span>))
+改写 <span class="cs-t">π</span>姓名(<span class="cs-t">π</span>学号,姓名(<span class="cs-t">σ</span>系<span class="cs-o">=</span><span class="cs-s">'计算机'</span>(<span class="cs-t">S</span>)) <span class="cs-o">⋈</span> <span class="cs-t">π</span>学号(<span class="cs-t">σ</span>分数≥<span class="cs-n">90</span>(<span class="cs-t">SC</span>)))
 </pre><p>以上采用集合语义，唯一公共列是学号。若 SQL 需要保留每次选课的重复姓名，不能在中途擅自去重。</p><details class="pages"><summary>查看课件原页　13–19</summary><figure id="f17-13"><figcaption>第 17 讲　·　13 / 52 　<a target="_blank" href="原页/17/13.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第17讲第13页" src="原页/17/13.jpg"><span hidden>13
 
 目录
