@@ -1,14 +1,115 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数据库原理 · 完整复习</title>
 <style>
 *{box-sizing:border-box}body{background:#f4f4ef;color:#213642;margin:0;font:16px/1.85 "Microsoft YaHei",sans-serif}nav{position:fixed;inset:0 auto 0 0;width:282px;background:#143844;color:white;padding:24px 16px;overflow:auto}nav a{display:block;color:#e3f4ef;padding:5px;font-size:14px}nav a:hover{background:#245660}b,small{color:#20907e}nav b{color:#8ed7bf;margin-right:6px}main{max-width:1020px;margin-left:282px;padding:3vw}a{color:#087266;text-decoration:none}article,header{background:white;padding:4%;margin-bottom:26px;border-radius:16px}h1,h2{line-height:1.4}h3{color:#935119;margin:0}section{border-top:1px solid #dae4e3;padding:24px 0}pre{overflow:auto;background:#183845;color:#e2f4ef;padding:18px;border-radius:8px;font:15px/1.7 Consolas,monospace}input{width:100%;padding:11px;border:0;border-radius:6px;font-size:16px}summary{cursor:pointer;color:#116e67;font-weight:bold}details{background:#eef7f4;padding:12px 16px;margin-top:12px;border-radius:8px}.quiz{background:#fff4dc}figure{margin:18px 0}img{width:100%;display:block;min-height:100px}figcaption{font-size:14px}section:target,figure:target{outline:3px solid #eab16b}#hits{max-height:34vh;overflow:auto}button{margin-top:10px;padding:6px 12px;cursor:pointer} @media(max-width:800px){nav{position:static;width:auto;max-height:42vh}main{margin:0}h1{font-size:25px}}@media print{nav,.pages{display:none}main{margin:0}article{break-before:page}pre{white-space:pre-wrap;color:black}}
-article#c4 section{overflow:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cadee0;padding:6px}th{background:#eef7f4}</style><style id="light-code">
+article#c4 section{overflow:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #cadee0;padding:6px}th{background:#eef7f4}</style><style>.tree{display:grid;grid-template-columns:85px 1fr;align-items:center;font-size:14px;line-height:1.55;margin:22px 0}.tree>strong{background:#143844;color:white;border-radius:12px;padding:18px 10px;text-align:center}.tree>div{margin-left:17px;border-left:2px solid #9bbdb8}.branch{display:grid;grid-template-columns:32% 1fr;align-items:center;margin:10px 0;position:relative;padding-left:15px}.branch:before{content:'';position:absolute;background:#9bbdb8;width:15px;height:2px;top:50%}.branch>div:first-child{padding:10px;background:#e6f4ef;border-radius:8px;color:#42545d}.branch b{color:#136555}.branch:nth-child(even)>div:first-child{background:#fff1dc}.branch:nth-child(even) b{color:#864710}.branch a{display:block;padding:6px 10px;border-left:2px solid #b4d3ca;margin:3px 0 3px 10px;color:#42545d}.branch a:hover,.branch a:focus{background:#eff6ff}.branch strong{color:#105973}#case{overflow:auto}#case h3{margin-top:26px}#case table{font-size:14px}#map h2{margin-top:0}@media(max-width:750px){.tree,.branch{display:block}.branch:before{top:22px}.tree>strong{display:block;padding:10px}.branch a{margin-left:0}}</style><style id="light-code">
 body pre,body code{font-family:Consolas,"Cascadia Mono","Microsoft YaHei",monospace;font-variant-ligatures:none}
 body pre{background:#fff;color:#24292f;border:1px solid #dce2e8;border-radius:8px;padding:16px 20px;line-height:1.7;tab-size:4;overflow-x:auto}
 body code{background:#f5f7fa;color:#154976;padding:1px 4px;border-radius:4px}
 body pre code{background:transparent;color:inherit;padding:0;font-size:inherit}
 .cs-k{color:#0000bf}.cs-f{color:#795e26}.cs-t{color:#19766f}.cs-s{color:#a31515}.cs-c{color:#087625}.cs-n{color:#096d50}.cs-o{color:#8537a0}.cs-v{color:#04569c}
 @media print{pre{white-space:pre-wrap;overflow-wrap:anywhere}}
-</style><nav id="top"><a href="../">← 课程首页</a><strong>数据库原理　/　复习目录</strong><input id="q" placeholder="搜索讲义和课件，如 传递依赖"><div id="hits"></div><a href="#intro">回到首页</a><a href="#c1"><b>01</b> 数据库系统引言</a><a href="#c2"><b>02</b> 关系模型与关系代数</a><a href="#c3"><b>03</b> SQL 类型、建库建表与数据修改</a><a href="#c4"><b>04</b> SQL 数据查询与嵌套子查询</a><a href="#c5"><b>05</b> 连接、统计与团队奖金课堂题</a><a href="#c6"><b>06</b> 视图、完整性与授权</a><a href="#c7"><b>07</b> 需求分析、数据流图与 ER 建模</a><a href="#c8"><b>08</b> ER 转换与综合设计案例</a><a href="#c9"><b>09</b> 函数依赖、范式与规范化案例</a><a href="#c10"><b>10</b> 课堂规范化作业与 MySQL C API</a><a href="#c11"><b>11</b> Web 应用、表单与 C 程序</a><a href="#c12"><b>12</b> 函数、存储过程与触发器</a><a href="#c13"><b>13</b> 物理存储与文件组织</a><a href="#c14"><b>14</b> 索引、B+ 树与动态散列</a><a href="#c15"><b>15</b> 一趟扫描、连接与迭代器</a><a href="#c16"><b>16</b> 两趟排序与散列算法</a><a href="#c17"><b>17</b> 查询优化与统计估算</a></nav><main><header id="intro"><small>DATABASE SYSTEMS　 /　 17 讲　·　862 页</small><h1>数据库原理 · 完整复习</h1><p>每节先读讲义，再点开对应原页核对图表、代码和课堂题。每讲末尾有自测，点击题目看解析。搜索匹配讲义和可提取的课件文字，纯图片内文字请看原页。</p><p>★★ 优先动笔练习　　★ 重点理解　　其余覆盖概念与案例</p><p>星级按作业与例题推定。第 4 讲为补写内容，无独立原页。页码按文件顺序，含两张隐藏页。原页为静态图，动画步骤可能叠在一起。讲义含补充例题和推导，SQL 以 MySQL 为主。</p><a href="完整讲义.md">打开纯文字讲义</a></header><article id="c1"><small>第 1 讲　/　44 页</small><h2>数据库系统引言</h2><section id="g1-1"><h3>课程结构与基本概念</h3><p>理论课平时成绩占 40%，期末考试占 60%。复习时先建立一条主线：现实业务抽象成实体与联系，转换成关系模式，用 SQL 操作，DBMS 再决定怎样从磁盘取回结果。</p><p>数据是对事实的记录，数据库 DB 是长期保存、相互关联、有组织的数据集合。DBMS 是负责定义、操纵和管理数据库的软件。数据库系统 DBS 还包括应用、人员和运行环境。例：学生成绩属于数据，管理这些表的 MySQL 属于 DBMS，教务系统还包含选课网页和管理人员。</p><details class="pages"><summary>查看课件原页　1–9</summary><figure id="f1-1"><figcaption>第 1 讲　·　1 / 44 　<a target="_blank" href="原页/1/1.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第1讲第1页" src="原页/1/1.jpg"><span hidden>《数据库系统原理》
+</style><nav id="top"><a href="../">← 课程首页</a><strong>数据库原理　/　复习目录</strong><input id="q" placeholder="搜索讲义和课件，如 传递依赖"><div id="hits"></div><a href="#intro">回到首页</a><a href="#map">全课思维导图</a><a href="#case">选课案例与复习路线</a><a href="#c1"><b>01</b> 数据库系统引言</a><a href="#c2"><b>02</b> 关系模型与关系代数</a><a href="#c3"><b>03</b> SQL 类型、建库建表与数据修改</a><a href="#c4"><b>04</b> SQL 数据查询与嵌套子查询</a><a href="#c5"><b>05</b> 连接、统计与团队奖金课堂题</a><a href="#c6"><b>06</b> 视图、完整性与授权</a><a href="#c7"><b>07</b> 需求分析、数据流图与 ER 建模</a><a href="#c8"><b>08</b> ER 转换与综合设计案例</a><a href="#c9"><b>09</b> 函数依赖、范式与规范化案例</a><a href="#c10"><b>10</b> 课堂规范化作业与 MySQL C API</a><a href="#c11"><b>11</b> Web 应用、表单与 C 程序</a><a href="#c12"><b>12</b> 函数、存储过程与触发器</a><a href="#c13"><b>13</b> 物理存储与文件组织</a><a href="#c14"><b>14</b> 索引、B+ 树与动态散列</a><a href="#c15"><b>15</b> 一趟扫描、连接与迭代器</a><a href="#c16"><b>16</b> 两趟排序与散列算法</a><a href="#c17"><b>17</b> 查询优化与统计估算</a></nav><main><header id="intro"><small>DATABASE SYSTEMS　 /　 17 讲　·　862 页</small><h1>数据库原理 · 完整复习</h1><p>每节先读讲义，再点开对应原页核对图表、代码和课堂题。每讲末尾有自测，点击题目看解析。搜索匹配讲义和可提取的课件文字，纯图片内文字请看原页。</p><p>★★ 优先动笔练习　　★ 重点理解　　其余覆盖概念与案例</p><p>星级按作业与例题推定。第 4 讲为补写内容，无独立原页。页码按文件顺序，含两张隐藏页。原页为静态图，动画步骤可能叠在一起。讲义含补充例题和推导，SQL 以 MySQL 为主。</p><a href="完整讲义.md">打开纯文字讲义</a></header><article id="map"><h2>全课思维导图</h2><p>按知识之间的联系排列，点击分支中的讲次可直达正文。第 4 讲为补写内容。</p><div class="tree"><strong>数据库系统原理</strong><div><div class="branch"><div><b>01　理解数据</b><br>表能表达什么？</div><div><a href="#c1"><strong>01　引言</strong>　DBMS、模式与实例、三级抽象</a><a href="#c2"><strong>02　关系模型</strong>　域、元组、码、关系代数</a></div></div><div class="branch"><div><b>02　设计结构</b><br>事实该放在哪张表？</div><div><a href="#c7"><strong>07　需求分析</strong>　数据流图、数据字典、ER 图</a><a href="#c8"><strong>08　逻辑设计</strong>　联系转表、弱实体、类层次</a><a href="#c9"><strong>09　规范化</strong>　函数依赖、闭包、候选码、1NF 至 4NF</a></div></div><div class="branch"><div><b>03　操作数据</b><br>如何准确读写？</div><div><a href="#c3"><strong>03　定义与修改</strong>　类型、建表、主外码、增删改</a><a href="#c4"><strong>04　查询</strong>　筛选、集合、分组、嵌套子查询</a><a href="#c5"><strong>05　连接</strong>　内外连接、自连接、统计</a><a href="#c6"><strong>06　数据约束与权限</strong>　视图、完整性、授权</a></div></div><div class="branch"><div><b>04　接入应用</b><br>谁来执行这些操作？</div><div><a href="#c10"><strong>10　C 与 MySQL</strong>　规范化练习、连接、参数绑定</a><a href="#c11"><strong>11　Web 应用</strong>　请求、表单、注册登录</a><a href="#c12"><strong>12　数据库编程</strong>　函数、存储过程、触发器</a></div></div><div class="branch"><div><b>05　存储与定位</b><br>数据在哪，怎么找？</div><div><a href="#c13"><strong>13　物理存储</strong>　磁盘块、记录、文件组织</a><a href="#c14"><strong>14　索引</strong>　稠密与稀疏、B+ 树、动态散列</a></div></div><div class="branch"><div><b>06　执行与优化</b><br>怎样减少读写？</div><div><a href="#c15"><strong>15　一趟算法</strong>　迭代器、连接、内存与 I/O</a><a href="#c16"><strong>16　两趟算法</strong>　外部归并、散列分区</a><a href="#c17"><strong>17　查询优化</strong>　等价变换、选择率、代价估算</a></div></div></div></div><section id="case"><h2>用一次选课请求串起 17 讲</h2>
+<p><strong>题目</strong>　教务员要列出每位学生在第 5 学期及格的课程数。没选课、没出分或没有及格课程的学生也要显示，计为 0。</p>
+<h3>① 先决定一行代表什么　·　第 1、2、7、8 讲</h3>
+<p>需求分析先确定输入是学期，输出是每名学生一行。学生和课程是多对多联系，成绩属于一次选课。沿用第 4 讲的简化模型，每个课号对应一个学期，每人每课至多一条记录。</p>
+<table>
+<thead>
+<tr>
+<th>关系</th>
+<th>一行代表</th>
+<th>主码</th>
+<th>联系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S(sid,name,dept)</td>
+<td>一名学生</td>
+<td>sid</td>
+<td>被 SC 引用</td>
+</tr>
+<tr>
+<td>C(cid,title,term,credit)</td>
+<td>一门课程</td>
+<td>cid</td>
+<td>被 SC 引用</td>
+</tr>
+<tr>
+<td>SC(sid,cid,score)</td>
+<td>一次选课</td>
+<td>sid 和 cid 联合</td>
+<td>分别引用 S 和 C</td>
+</tr>
+</tbody>
+</table>
+<h3>② 检查结构能否避免矛盾　·　第 3、6、9、10 讲</h3>
+<p>把姓名、课名和成绩塞进一张表，联合码中的 sid 单独决定姓名，cid 单独决定课名，出现部分依赖。拆成上面三表后，再用主码保证唯一、外码防止引用不存在的学生或课程、CHECK 限定成绩范围。允许未出分时保留 NULL。</p>
+<p><strong>换一个条件试试</strong>　若同一课程每学期都开且允许重修，cid 不再决定 term。新增开课表，区分课程与开课班，选课表改用学生号和开课班号作联合码。统计时还要明确数的是课程种数还是选课次数。</p>
+<h3>③ 从结果反推 SQL　·　第 2、4、5、6 讲</h3>
+<p>先从课程表选出第 5 学期的课号，再从选课表保留及格记录。最后让全体学生做左表，按学号和姓名分组。下面的写法使用派生表，方便单独验证中间结果。</p>
+<pre><code class="language-sql"><span class="cs-k">SELECT</span> <span class="cs-v">s</span>.<span class="cs-v">sid</span>, <span class="cs-v">s</span>.<span class="cs-v">name</span>, <span class="cs-k">COUNT</span>(<span class="cs-v">p</span>.<span class="cs-v">cid</span>) <span class="cs-k">AS</span> <span class="cs-v">passed</span>
+<span class="cs-k">FROM</span> <span class="cs-v">S</span> <span class="cs-k">AS</span> <span class="cs-v">s</span>
+<span class="cs-k">LEFT</span> <span class="cs-k">JOIN</span> (
+    <span class="cs-k">SELECT</span> <span class="cs-v">x</span>.<span class="cs-v">sid</span>, <span class="cs-v">x</span>.<span class="cs-v">cid</span>
+    <span class="cs-k">FROM</span> <span class="cs-v">SC</span> <span class="cs-k">AS</span> <span class="cs-v">x</span>
+    <span class="cs-k">JOIN</span> <span class="cs-k">C</span> <span class="cs-k">AS</span> <span class="cs-k">c</span> <span class="cs-k">ON</span> <span class="cs-k">c</span>.<span class="cs-v">cid</span> <span class="cs-o">=</span> <span class="cs-v">x</span>.<span class="cs-v">cid</span>
+    <span class="cs-k">WHERE</span> <span class="cs-k">c</span>.<span class="cs-v">term</span> <span class="cs-o">=</span> <span class="cs-n">5</span> <span class="cs-k">AND</span> <span class="cs-v">x</span>.<span class="cs-v">score</span> <span class="cs-o">&gt;</span><span class="cs-o">=</span> <span class="cs-n">60</span>
+) <span class="cs-k">AS</span> <span class="cs-v">p</span> <span class="cs-k">ON</span> <span class="cs-v">p</span>.<span class="cs-v">sid</span> <span class="cs-o">=</span> <span class="cs-v">s</span>.<span class="cs-v">sid</span>
+<span class="cs-k">GROUP</span> <span class="cs-k">BY</span> <span class="cs-v">s</span>.<span class="cs-v">sid</span>, <span class="cs-v">s</span>.<span class="cs-v">name</span>
+<span class="cs-k">ORDER</span> <span class="cs-k">BY</span> <span class="cs-v">s</span>.<span class="cs-v">sid</span>;
+</code></pre>
+<p>用第 4 讲样例，派生表留下 (1,C1)、(1,C2)、(2,C1)、(3,C2)。按学号 1 到 5，答案依次是 <strong>2、1、1、0、0</strong>。4 号没选课，5 号选了但没及格。COUNT(*) 会把补出的空行也算进去。若只按姓名分组，同名学生会被合并。</p>
+<h3>④ 接入应用并限制权限　·　第 6、10、11、12 讲</h3>
+<p>页面提交学期 → 服务端校验输入和身份 → 用占位符绑定学期 → 执行查询并读取结果 → 返回页面。固定的报表可封装成视图并授予查询权限，需要传入学期的多步操作可用存储过程。函数可计算成绩等级，触发器可记录成绩修改。此处只读查询无需触发器。</p>
+<h3>⑤ 判断数据怎么取　·　第 13、14 讲</h3>
+<p>表中的行对应文件里的记录，磁盘按块读。按学期找课程时，可考虑 C(term,cid)。从课程号找选课记录时，可考虑 SC(cid,sid)。原联合主码以 sid 开头，不能假定它同样适合按 cid 定位。若第 5 学期覆盖大部分记录，顺扫也可能更便宜。</p>
+<h3>⑥ 比较执行计划　·　第 15、16、17 讲</h3>
+<p>先把课程按学期筛小，把选课按成绩筛小，再连接。投影可以减少中间数据的列数，但必须保留 sid 和 cid。若小表能装进内存，可一趟散列连接。装不下时再看是否能分桶或排序归并。最外层仍要保留全体学生，不能为了省代价把左连接改成内连接。</p>
+<p><strong>手算一遍</strong>　只估算内层两表的等值连接。设输入占 1000 块和 100 块，内存 42 块，忽略最终输出。小表 100 块超过 40 块可用空间，一趟装不下。以小表为外表分 3 批，块嵌套循环约读 100 + 3 × 1000 = 3100 块。若各小分区能放进内存，两趟散列约需 3 × (1000 + 100) = 3300 次块读写。若内存升到 102 块并忽略散列表额外开销，一趟只需 1100 次。先检查算法能否使用，再比较代价。</p>
+<h2>跨章复习路线</h2>
+<table>
+<thead>
+<tr>
+<th>看到的题目</th>
+<th>思考顺序</th>
+<th>回看讲次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>给一段需求，要求设计表</td>
+<td>圈实体与联系 → 标两端基数 → 转表 → 定码 → 检查范式</td>
+<td>7 → 8 → 2 → 9 → 10</td>
+</tr>
+<tr>
+<td>查所有、至少一个、没有</td>
+<td>写出全集 → 找反例 → 选 EXISTS 或双重 NOT EXISTS → 测空集</td>
+<td>2 → 4 → 5</td>
+</tr>
+<tr>
+<td>要求每组统计，保留零值</td>
+<td>确定保留侧 → 分清 ON 与 WHERE → 确认计数列 → HAVING 筛组</td>
+<td>4 → 5</td>
+</tr>
+<tr>
+<td>限制用户可以看到或修改的数据</td>
+<td>视图限定范围 → 授权限定操作 → 约束检查合法性</td>
+<td>3 → 6 → 12</td>
+</tr>
+<tr>
+<td>把 SQL 放进程序</td>
+<td>请求字段 → 参数绑定 → 区分查询失败和零行 → 释放资源</td>
+<td>11 → 10 → 12</td>
+</tr>
+<tr>
+<td>算索引和连接代价</td>
+<td>行数换块数 → 估计命中量 → 检查内存 → 计读写次数</td>
+<td>13 → 14 → 15 → 16 → 17</td>
+</tr>
+</tbody>
+</table>
+<p><strong>闭卷自检</strong>　能否说出 SC 为什么要单独建表、为什么要左连接、为什么用 COUNT(p.cid)、为什么有索引仍可能顺扫，以及内存从 42 块增加到 102 块后哪种算法变得可行？答不出的环节就是下一轮复习的起点。</p>
+</section></article><article id="c1"><small>第 1 讲　/　44 页</small><h2>数据库系统引言</h2><section id="g1-1"><h3>课程结构与基本概念</h3><p>理论课平时成绩占 40%，期末考试占 60%。复习时先建立一条主线：现实业务抽象成实体与联系，转换成关系模式，用 SQL 操作，DBMS 再决定怎样从磁盘取回结果。</p><p>数据是对事实的记录，数据库 DB 是长期保存、相互关联、有组织的数据集合。DBMS 是负责定义、操纵和管理数据库的软件。数据库系统 DBS 还包括应用、人员和运行环境。例：学生成绩属于数据，管理这些表的 MySQL 属于 DBMS，教务系统还包含选课网页和管理人员。</p><details class="pages"><summary>查看课件原页　1–9</summary><figure id="f1-1"><figcaption>第 1 讲　·　1 / 44 　<a target="_blank" href="原页/1/1.jpg">放大查看</a></figcaption><img style="aspect-ratio:1440/810" loading="lazy" alt="第1讲第1页" src="原页/1/1.jpg"><span hidden>《数据库系统原理》
 
 第1讲 引 言
 
@@ -20653,7 +20754,7 @@ Q &amp; A</span></figure></details></section></article></main>
 const q=document.querySelector('#q'),hits=document.querySelector('#hits'),items=[];
 const norm=s=>s.toLowerCase().replace(/\s/g,'');
 for(const s of document.querySelectorAll('section')){
-const k=s.closest('article').id.slice(1),name='第'+k+'讲 '+s.querySelector('h3').textContent;
+const k=s.closest('article').id.slice(1),name=s.id==='case'?'全课知识脉络':'第'+k+'讲 '+s.querySelector('h3').textContent;
 items.push([s,name,norm([...s.children].filter(e=>!e.classList.contains('pages')).map(e=>e.textContent).join(''))]);
 for(const f of s.querySelectorAll('figure'))items.push([f,name+' · p.'+f.id.split('-')[1],norm(f.querySelector('span').textContent)]);
 }
