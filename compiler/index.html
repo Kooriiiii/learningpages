@@ -1,14 +1,14 @@
 <!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>编译原理 · 完整复习</title>
 <style>
 *{box-sizing:border-box}body{background:#f4f4ef;color:#213642;margin:0;font:16px/1.85 "Microsoft YaHei",sans-serif}nav{position:fixed;inset:0 auto 0 0;width:282px;background:#143844;color:white;padding:24px 16px;overflow:auto}nav a{display:block;color:#e3f4ef;padding:5px;font-size:14px}nav a:hover{background:#245660}b,small{color:#20907e}nav b{color:#8ed7bf;margin-right:6px}main{max-width:1020px;margin-left:282px;padding:3vw}a{color:#087266;text-decoration:none}article,header{background:white;padding:4%;margin-bottom:26px;border-radius:16px}h1,h2{line-height:1.4}h3{color:#935119;margin:0}section{border-top:1px solid #dae4e3;padding:24px 0}pre{overflow:auto;background:#183845;color:#e2f4ef;padding:18px;border-radius:8px;font:15px/1.7 Consolas,monospace}input{width:100%;padding:11px;border:0;border-radius:6px;font-size:16px}summary{cursor:pointer;color:#116e67;font-weight:bold}details{background:#eef7f4;padding:12px 16px;margin-top:12px;border-radius:8px}.quiz{background:#fff4dc}figure{margin:18px 0}img{width:100%;display:block;min-height:100px}figcaption{font-size:14px}section:target,figure:target{outline:3px solid #eab16b}#hits{max-height:34vh;overflow:auto}button{margin-top:10px;padding:6px 12px;cursor:pointer} @media(max-width:800px){nav{position:static;width:auto;max-height:42vh}main{margin:0}h1{font-size:25px}}@media print{nav,.pages{display:none}main{margin:0}article{break-before:page}pre{white-space:pre-wrap;color:black}}
-</style><style>table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #c4dad6;padding:6px;text-align:left}th{background:#e4f1ee}section{overflow-wrap:anywhere}div.study{overflow:auto}blockquote{margin:12px 0;padding:4px 15px;border-left:4px solid #218775;background:#f3f8f6}code{color:#814413}pre code{color:inherit}details.pages{background:#e6f2ed}h4{font-size:18px}nav strong{display:block;margin-bottom:14px}figure img{height:auto}nav a{line-height:1.5;margin:5px 0}article{min-width:0}summary{padding:3px}#q{width:100%}@media print{.study{overflow:visible!important}}</style><style id="light-code">
+#exam li{margin:12px 0}#exam section,#exam details{overflow:auto}#exam summary{cursor:pointer}#exam table{background:white}</style><style>table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #c4dad6;padding:6px;text-align:left}th{background:#e4f1ee}section{overflow-wrap:anywhere}div.study{overflow:auto}blockquote{margin:12px 0;padding:4px 15px;border-left:4px solid #218775;background:#f3f8f6}code{color:#814413}pre code{color:inherit}details.pages{background:#e6f2ed}h4{font-size:18px}nav strong{display:block;margin-bottom:14px}figure img{height:auto}nav a{line-height:1.5;margin:5px 0}article{min-width:0}summary{padding:3px}#q{width:100%}@media print{.study{overflow:visible!important}}</style><style id="light-code">
 body pre,body code{font-family:Consolas,"Cascadia Mono","Microsoft YaHei",monospace;font-variant-ligatures:none}
 body pre{background:#fff;color:#24292f;border:1px solid #dce2e8;border-radius:8px;padding:16px 20px;line-height:1.7;tab-size:4;overflow-x:auto}
 body code{background:#f5f7fa;color:#154976;padding:1px 4px;border-radius:4px}
 body pre code{background:transparent;color:inherit;padding:0;font-size:inherit}
 .cs-k{color:#0000bf}.cs-f{color:#795e26}.cs-t{color:#19766f}.cs-s{color:#a31515}.cs-c{color:#087625}.cs-n{color:#096d50}.cs-o{color:#8537a0}.cs-v{color:#04569c}
 @media print{pre{white-space:pre-wrap;overflow-wrap:anywhere}}
-</style><nav id="top"><a href="../">← 课程首页</a><strong>编译原理　/　复习目录</strong><input id="q" placeholder="搜索讲义和课件，如 项目集"><div id="hits"></div><a href="#intro">回到首页</a><a href="#c1"><b>01</b> 引论</a><a href="#c2"><b>02</b> 词法分析</a><a href="#c3"><b>03</b> 语法分析上 · 自顶向下</a><a href="#c4"><b>04</b> 语法分析下 · 自底向上</a><a href="#c5"><b>05</b> 语法制导翻译</a><a href="#c6"><b>06</b> 中间代码生成</a><a href="#c7"><b>07</b> 运行时刻环境</a><a href="#c8"><b>08</b> 代码生成</a></nav><main><header id="intro"><small>COMPILERS　 /　8 份课件　·　600 页</small><h1>编译原理 · 完整复习</h1><p>字符 → 词法单元 → 语法树 → 属性计算 → 中间代码 → 目标指令</p><p>★★ 优先手算　　★ 重点理解　　星级按课件例题与算法推定。</p><p>前六单元整合教材目录的《编译原理 · 零基础学习文档》，后两单元按课件补写。原页依 PDF 顺序编号，笔记引用的幻灯片编号可能不同。搜索覆盖讲义和可提取的原页文字，图内文字可能搜不到。</p><a href="完整讲义.md">纯文字讲义</a></header><article id="c1"><small>单元 01　/　1-引论(ch1)-2026(1).pdf　·　53 页</small><h2>引论</h2><section id="g1-1"><h3>课程概览与语言处理系统</h3><div class="study"><h4>三个概念先分清</h4>
+</style><nav id="top"><a href="../">← 课程首页</a><strong>编译原理　/　复习目录</strong><input id="q" placeholder="搜索讲义和课件，如 项目集"><div id="hits"></div><a href="#intro">回到首页</a><a href="#exam" style="background:#28635f;border-radius:6px">原题参考　·　往年回忆卷 01</a><a href="#c1"><b>01</b> 引论</a><a href="#c2"><b>02</b> 词法分析</a><a href="#c3"><b>03</b> 语法分析上 · 自顶向下</a><a href="#c4"><b>04</b> 语法分析下 · 自底向上</a><a href="#c5"><b>05</b> 语法制导翻译</a><a href="#c6"><b>06</b> 中间代码生成</a><a href="#c7"><b>07</b> 运行时刻环境</a><a href="#c8"><b>08</b> 代码生成</a></nav><main><header id="intro"><small>COMPILERS　 /　8 份课件　·　600 页</small><h1>编译原理 · 完整复习</h1><p>字符 → 词法单元 → 语法树 → 属性计算 → 中间代码 → 目标指令</p><p>★★ 优先手算　　★ 重点理解　　星级按课件例题与算法推定。</p><p>前六单元整合教材目录的《编译原理 · 零基础学习文档》，后两单元按课件补写。原页依 PDF 顺序编号，笔记引用的幻灯片编号可能不同。搜索覆盖讲义和可提取的原页文字，图内文字可能搜不到。</p><a href="完整讲义.md">纯文字讲义</a><p><a href="#exam">原题参考 → 练习往年回忆卷</a></p></header><article id="c1"><small>单元 01　/　1-引论(ch1)-2026(1).pdf　·　53 页</small><h2>引论</h2><section id="g1-1"><h3>课程概览与语言处理系统</h3><div class="study"><h4>三个概念先分清</h4>
 <table>
 <thead>
 <tr>
@@ -23164,11 +23164,459 @@ b在出口处
 
 树翻译方案生成目标指令示例
 
-71</span></figure></details></section><a href="#top">返回目录 ↑</a></article></main><script>
+71</span></figure></details></section><a href="#top">返回目录 ↑</a></article><article id="exam"><small>历年试题　/　回忆整理</small><h2>原题参考</h2><h3>编译原理往年回忆卷 01</h3><p>两段考后回忆合编，未确认是否为同一场考试。仅选择、填空分值有明确记录。简答保留回忆题意，计算题按回忆题型重拟数据，选择与填空均为补拟。解析供练习核对，非官方答案。原回忆中遗忘的题目不作还原。</p>
+<p><strong>使用方法</strong>　先独立作答。计算题保留集合迭代、状态编号和转换过程。回忆者感觉部分考点集中在课件前段，但客观题覆盖较广，不能据此排除后面的章节。</p>
+<p><a href="原题参考.md" download>下载试卷与解析 Markdown</a></p><p><a href="#paper1">单选</a>　<a href="#paper2">填空</a>　<a href="#paper3">简答</a>　<a href="#paper4">计算与构造</a></p><section id="paper1"><h3>一、单项选择题｜10 题，每题 1 分</h3><p>每题只有一个正确选项。原题题干和选项未留存。</p>
+<ol>
+<li>在编译器前端，负责把字符序列组织成词法单元的是哪一阶段？<br />
+A. 语义分析　B. 词法分析　C. 语法分析　D. 代码生成</li>
+<li>关键字 if 优先于标识符，按最长匹配扫描 ifx，得到什么？<br />
+A. 一个标识符　B. if 和 x　C. 三个标识符　D. 词法错误</li>
+<li>哪个表达式表示字母表 {a,b} 上所有以 ab 结尾的串？<br />
+A. ab(a|b)*　B. a<em>b</em>　C. (a|b)<em>ab　D. (ab)</em></li>
+<li>若 A→ε 是候选式，构造 LL(1) 表时，应把这条产生式填入 A 行的哪些列？<br />
+A. 仅 ε 列　B. 全部列　C. 仅结束符列　D. FOLLOW(A) 中各符号对应的列</li>
+<li>自底向上移入归约分析按逆序重建什么？<br />
+A. 最左推导　B. 最右推导　C. 任意推导　D. 左递归消除</li>
+<li>SLR 中出现普通完成项 A→α· 时，在哪些输入符号上填入归约？<br />
+A. FIRST(A)　B. 全部非终结符　C. FOLLOW(A)　D. 仅 ε</li>
+<li>仅含综合属性的语法制导定义称为什么？<br />
+A. S 属性定义　B. 上下文有关文法　C. LR 项　D. 继承属性定义</li>
+<li>布尔表达式 P &amp;&amp; Q 使用短路求值，何时执行 Q？<br />
+A. 总是　B. P 为假　C. 永不　D. P 为真</li>
+<li>嵌套过程中，访问链通常指向哪个活动记录？<br />
+A. 最近返回的过程　B. 词法直接外层过程的相应活动　C. 一定是调用者　D. 主程序</li>
+<li>哪个操作会妨碍直接复用先前读取的 a[i]？假设 i 不变，i 与 j 可能相等。<br />
+A. 读取常量　B. 两个局部整数相加　C. 写入 a[j]　D. 复制无关局部变量</li>
+</ol>
+<details class="quiz"><summary>查看解析　选择题答案与辨析</summary><table>
+<thead>
+<tr>
+<th>题号</th>
+<th>答案</th>
+<th>判断依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>B</td>
+<td>字符流经词法分析得到词法单元流。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A</td>
+<td>先比匹配长度，同长才比较优先级。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>C</td>
+<td>任意前缀后接固定后缀 ab。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>D</td>
+<td>ε 不占输入列，可空时看后继。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>B</td>
+<td>每次归约撤销一次最右推导。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>C</td>
+<td>SLR 用 FOLLOW 限制归约位置。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>A</td>
+<td>综合属性可自底向上计算。</td>
+</tr>
+<tr>
+<td>8</td>
+<td>D</td>
+<td>左侧已假时整个与式为假。</td>
+</tr>
+<tr>
+<td>9</td>
+<td>B</td>
+<td>实际调用关系由控制链体现。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>C</td>
+<td>写入位置可能与先前读取位置相同。</td>
+</tr>
+</tbody>
+</table>
+</details></section><section id="paper2"><h3>二、填空题｜12 空，每空 1 分</h3><ol>
+<li>编译时即可确定的性质称为 ____ 性质。</li>
+<li>长度为 0 的串通常写作 ____。</li>
+<li>包含空串的任意语言 L，其 Kleene 闭包记为 ____。</li>
+<li>子集构造中，DFA 初态是 NFA 初态集合的 ____。</li>
+<li>在增广文法中，引入一个新的 ____ 符号。</li>
+<li>若 S 为原文法开始符号，FOLLOW(S) 必含输入 ____。</li>
+<li>LL(1) 中第二个 L 表示构造最 ____ 推导。</li>
+<li>LR 分析表由 ACTION 表和 ____ 表组成。</li>
+<li>属性依赖图无环时，可以按 ____ 序计算各属性。</li>
+<li>四元式包含运算符、两个运算分量以及 ____。</li>
+<li>一次过程调用在运行栈中的存储单元通常称为 ____。</li>
+<li>划分基本块时，跳转目标指令一定是所在基本块的 ____。</li>
+</ol>
+<details class="quiz"><summary>查看解析　填空题答案</summary><ol>
+<li>静态　2. ε　3. L*　4. ε-闭包</li>
+<li>开始　6. 结束符 $　7. 左　8. GOTO</li>
+<li>拓扑　10. 结果　11. 活动记录（栈帧）　12. 首指令</li>
+</ol>
+<p>易错点在第 2、3 空。空语言 ∅ 没有元素，{ε} 有一个元素。即使原语言不含 ε，闭包 L* 也包含 ε。</p>
+</details></section><section id="paper3"><h3>三、简答题｜按回忆整理的五个题意</h3><ol>
+<li>自顶向下分析会遇到哪些问题？分别给出原因和解决办法。</li>
+<li>比较编译器、解释器和混合式语言处理系统的工作过程、优缺点及共同点。</li>
+<li>自底向上分析为什么会出现冲突？说明两种冲突的表现，并各举一例。</li>
+<li>说明四种垃圾回收方法的基本思想、优点和缺点。回忆明确提及三种标记类方法，第四种按第七单元课件补为引用计数。</li>
+<li>比较参数传递机制。说明何时求值、形参与实参的关系及修改形参对实参的影响。</li>
+</ol>
+<details class="quiz"><summary>查看解析　1　自顶向下分析的困难与解决方法</summary><ul>
+<li><strong>左递归</strong>会在未消耗输入时反复调用自身。直接左递归 A→Aα｜β 可改成 A→βA′，A′→αA′｜ε。间接左递归先按顺序代入，再消除直接左递归。</li>
+<li><strong>公共左因子</strong>使得只看一个符号难以确定候选式，试探可能反复回溯。A→αβ｜αγ 可改为 A→αA′，A′→β｜γ。</li>
+<li><strong>二义性</strong>使同一串可能有多棵分析树。表达式可按优先级分层，并明确结合性。消除左递归时还要注意保持原运算的结合语义。</li>
+<li><strong>预测表冲突</strong>说明当前文法不能直接用 LL(1) 方法确定选择。计算各候选式的 SELECT 集，能推出 ε 时还要纳入 FOLLOW。若仍重叠，继续改写文法或更换分析方法。提取左因子和消除左递归不保证得到 LL(1) 文法。</li>
+</ul>
+</details><details class="quiz"><summary>查看解析　2　三种语言处理方式</summary><p>共同点是按源语言语义处理程序，使给定输入得到相应结果。都可能涉及词法、语法、语义检查，区别在于翻译与执行的时机。</p>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>过程</th>
+<th>优点</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>编译</td>
+<td>源程序先翻译成目标程序，再运行</td>
+<td>可提前优化，重复执行通常较快</td>
+<td>有预编译成本，机器码与平台有关</td>
+</tr>
+<tr>
+<td>解释</td>
+<td>解释器在运行时按输入执行程序</td>
+<td>交互方便，便于动态诊断</td>
+<td>重复解释可能增加运行开销</td>
+</tr>
+<tr>
+<td>混合</td>
+<td>先生成中间代码，再由虚拟机解释或即时编译</td>
+<td>兼顾中间代码可移植性与热点优化</td>
+<td>需要运行环境，可能有预热成本</td>
+</tr>
+</tbody>
+</table>
+<p>例子可写 Java 源码先编译成字节码，JVM 再解释执行或将热点代码即时编译为机器码。语言本身不限定唯一实现方式。</p>
+</details><details class="quiz"><summary>查看解析　3　两种归约冲突</summary><p>同一个 ACTION[状态,向前看符号] 单元需要填入多个动作时产生冲突。可能源于文法二义性，也可能因所用方法区分上下文的能力不足。</p>
+<ul>
+<li><strong>移入／归约</strong>。既可再读一个符号，又可归约。例 E→E+E｜E*E｜id，已有 E+E，向前看 *。若乘法优先，应移入 *。可改写分层文法或规定优先级、结合性。</li>
+<li><strong>归约／归约</strong>。同一位置有两条不同产生式都可归约。例 S→A｜B，A→id，B→id。读完 id 遇到 $ 时，两个完成项都要求归约。应消除重复语义路径。若冲突来自 SLR 的粗略展望集，可尝试规范 LR(1)。</li>
+</ul>
+<p>判题时先写出冲突的状态、列和两个动作。仅有两个完成项且归约列互不相交时，不构成归约／归约冲突。</p>
+</details><details class="quiz"><summary>查看解析　4　垃圾回收对比</summary><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>核心操作</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>引用计数</td>
+<td>更新每个对象的引用数，降至零时回收</td>
+<td>常能及时释放，工作分散</td>
+<td>写引用有额外开销，单纯计数无法处理孤立引用环</td>
+</tr>
+<tr>
+<td>标记清扫</td>
+<td>从根标记可达对象，再扫描堆释放未标记块</td>
+<td>存活对象无需搬动</td>
+<td>清扫需扫描管理区域，易产生外部碎片</td>
+</tr>
+<tr>
+<td>标记复制</td>
+<td>把可达对象复制到预留半区并更新引用</td>
+<td>空间紧凑，存活少时搬运量小</td>
+<td>需要预留空间，存活多时复制成本高</td>
+</tr>
+<tr>
+<td>标记整理</td>
+<td>标记后计算新位置，修正引用，把存活对象移向一端</td>
+<td>减少碎片，无需预留整个复制半区</td>
+<td>多遍扫描及重定位有成本，可能暂停较久</td>
+</tr>
+</tbody>
+</table>
+<p>按课件比较，垃圾多、存活少时复制法有优势。存活比例高且多数对象经上次整理已就位时，整理法可能少搬很多对象，仍要扫描管理区域。不要把“存活越多一定越快”写成普遍定律。</p>
+</details><details class="quiz"><summary>查看解析　5　参数传递机制</summary><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>调用时发生什么</th>
+<th>给形参重新赋值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>值调用</td>
+<td>先求实参值，复制给形参</td>
+<td>不改变调用者变量本身</td>
+</tr>
+<tr>
+<td>引用调用</td>
+<td>形参绑定到实际存储位置，成为别名</td>
+<td>改变对应实参位置的值</td>
+</tr>
+<tr>
+<td>名调用</td>
+<td>保留实参表达式及调用者环境，使用时重新求值</td>
+<td>若实参可赋值，写入位置可能随环境变化</td>
+</tr>
+</tbody>
+</table>
+<p>设 i=1，a[1]=10，a[2]=20，调用 P(a[i])，过程体先令共享变量 i=2，再执行 x=x+1。值调用只改形参副本。引用调用在进入时已绑定 a[1]，使其变成 11。名调用使用 x 时重新计算下标，使 a[2] 变成 21。Java 的对象引用也按值传递，修改对象字段与重新绑定形参要区分。</p>
+</details></section><section id="paper4"><h3>四、计算与构造题｜按回忆重拟五题</h3><p><strong>1．FIRST、FOLLOW 与 SLR</strong>　给定增广文法 S′→S，编号 ① S→Aa，② A→bA，③ A→ε。求 FIRST 和 FOLLOW，构造 SLR 表，并写出输入 bba$ 的分析过程。</p>
+<p><strong>2．正则表达式到最小 DFA</strong>　对 (a|b)*abb 构造等价 NFA，再用子集构造法确定化，最后划分等价类证明最小性。允许使用任意等价 NFA。</p>
+<p><strong>3．按规则写正则</strong>　分别写出字母或下划线开头、之后允许数字的标识符，无多余前导零的十进制非负整数，以及字母表 {0,1} 上含偶数个 1 的串。按整串匹配。</p>
+<p><strong>4．活跃性分析（回忆者对此题型不确定）</strong>　基本块出口只有 x 活跃。写出各语句执行前后的活跃变量，指出可删除的无副作用赋值。</p>
+<pre><code><span class="cs-n">1</span>  <span class="cs-v">t</span> <span class="cs-o">=</span> <span class="cs-v">a</span> <span class="cs-o">+</span> <span class="cs-v">b</span>
+<span class="cs-n">2</span>  <span class="cs-v">u</span> <span class="cs-o">=</span> <span class="cs-v">t</span> <span class="cs-o">*</span> <span class="cs-v">c</span>
+<span class="cs-n">3</span>  <span class="cs-v">a</span> <span class="cs-o">=</span> <span class="cs-v">u</span> <span class="cs-o">+</span> <span class="cs-v">b</span>
+<span class="cs-n">4</span>  <span class="cs-v">t</span> <span class="cs-o">=</span> <span class="cs-v">c</span> <span class="cs-o">+</span> <span class="cs-v">b</span>
+<span class="cs-n">5</span>  <span class="cs-v">x</span> <span class="cs-o">=</span> <span class="cs-v">a</span> <span class="cs-o">+</span> <span class="cs-v">u</span>
+</code></pre>
+<p><strong>5．LR(0) 自动机</strong>　给定 S′→S，S→CC，C→cC｜d。写出项目集规范族、所有非空 GOTO 边，判断是否存在 LR(0) 冲突。</p>
+<details class="quiz"><summary>查看解析　1　SLR 表及分析轨迹</summary><p>A 可空，所以 FIRST(A)={b,ε}，FIRST(S)={b,a}。FOLLOW(S)={$}。A 在 S→Aa 中后接 a，在 A→bA 中位于末尾只会把自身 FOLLOW 传给自身，故 FOLLOW(A)={a}。</p>
+<pre><code><span class="cs-t">I</span><span class="cs-n">0</span>  <span class="cs-t">S′</span><span class="cs-o">→</span>·<span class="cs-t">S</span>    <span class="cs-t">S</span><span class="cs-o">→</span>·<span class="cs-t">A</span><span class="cs-v">a</span>    <span class="cs-t">A</span><span class="cs-o">→</span>·<span class="cs-v">bA</span>    <span class="cs-t">A</span><span class="cs-o">→</span>·
+<span class="cs-t">I</span><span class="cs-n">1</span>  <span class="cs-t">S′</span><span class="cs-o">→</span><span class="cs-t">S</span>·
+<span class="cs-t">I</span><span class="cs-n">2</span>  <span class="cs-t">S</span><span class="cs-o">→</span><span class="cs-t">A</span>·<span class="cs-v">a</span>
+<span class="cs-t">I</span><span class="cs-n">3</span>  <span class="cs-t">A</span><span class="cs-o">→</span><span class="cs-v">b</span>·<span class="cs-t">A</span>    <span class="cs-t">A</span><span class="cs-o">→</span>·<span class="cs-v">bA</span>    <span class="cs-t">A</span><span class="cs-o">→</span>·
+<span class="cs-t">I</span><span class="cs-n">4</span>  <span class="cs-t">S</span><span class="cs-o">→</span><span class="cs-t">A</span><span class="cs-v">a</span>·
+<span class="cs-t">I</span><span class="cs-n">5</span>  <span class="cs-t">A</span><span class="cs-o">→</span><span class="cs-v">bA</span>·
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>a</th>
+<th>b</th>
+<th>$</th>
+<th>S</th>
+<th>A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>r3</td>
+<td>s3</td>
+<td>—</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>acc</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>s4</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>r3</td>
+<td>s3</td>
+<td>—</td>
+<td>—</td>
+<td>5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>—</td>
+<td>—</td>
+<td>r1</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td>r2</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>I0 和 I3 中 A→· 是空产生式的完成项。只在 a 列填 r3，故与 b 列的移入不冲突。空归约不弹栈，直接查 GOTO。</p>
+<table>
+<thead>
+<tr>
+<th>状态栈</th>
+<th>剩余输入</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>bba$</td>
+<td>s3</td>
+</tr>
+<tr>
+<td>0 3</td>
+<td>ba$</td>
+<td>s3</td>
+</tr>
+<tr>
+<td>0 3 3</td>
+<td>a$</td>
+<td>r3</td>
+</tr>
+<tr>
+<td>0 3 3 5</td>
+<td>a$</td>
+<td>r2</td>
+</tr>
+<tr>
+<td>0 3 5</td>
+<td>a$</td>
+<td>r2</td>
+</tr>
+<tr>
+<td>0 2</td>
+<td>a$</td>
+<td>s4</td>
+</tr>
+<tr>
+<td>0 2 4</td>
+<td>$</td>
+<td>r1</td>
+</tr>
+<tr>
+<td>0 1</td>
+<td>$</td>
+<td>acc</td>
+</tr>
+</tbody>
+</table>
+</details><details class="quiz"><summary>查看解析　2　NFA、子集构造与最小化</summary><p>用紧凑 NFA，初态 0 在 a、b 上自环，另有 0 经 a 到 1，1 经 b 到 2，2 经 b 到终态 3。其余边为空。读 a 时可留在 0 或猜测结尾从此处开始。没有 ε 边，闭包等于集合自身。</p>
+<table>
+<thead>
+<tr>
+<th>DFA 状态</th>
+<th>NFA 状态集合</th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 初态</td>
+<td>{0}</td>
+<td>B</td>
+<td>A</td>
+</tr>
+<tr>
+<td>B</td>
+<td>{0,1}</td>
+<td>B</td>
+<td>C</td>
+</tr>
+<tr>
+<td>C</td>
+<td>{0,2}</td>
+<td>B</td>
+<td>D</td>
+</tr>
+<tr>
+<td>D 终态</td>
+<td>{0,3}</td>
+<td>B</td>
+<td>A</td>
+</tr>
+</tbody>
+</table>
+<p>初分 {A,B,C} 和 {D}。读 b 时只有 C 能进入终态，拆出 C。再读 b，B 进入 C，A 仍在原组，再拆开 A、B。四个可达状态两两可区分，表中 DFA 已经最小。用 abb 验算 A→B→C→D。</p>
+</details><details class="quiz"><summary>查看解析　3　正则表达式</summary><pre><code>标识符      [<span class="cs-t">A</span>-<span class="cs-t">Z</span><span class="cs-v">a</span>-<span class="cs-v">z_</span>][<span class="cs-t">A</span>-<span class="cs-t">Z</span><span class="cs-v">a</span>-<span class="cs-v">z0</span>-<span class="cs-n">9</span><span class="cs-v">_</span>]<span class="cs-o">*</span>
+非负整数    <span class="cs-n">0</span><span class="cs-o">|</span>[<span class="cs-n">1</span>-<span class="cs-n">9</span>][<span class="cs-n">0</span>-<span class="cs-n">9</span>]<span class="cs-o">*</span>
+偶数个 <span class="cs-n">1</span>    <span class="cs-n">0</span><span class="cs-o">*</span>(<span class="cs-n">10</span><span class="cs-o">*</span><span class="cs-n">10</span><span class="cs-o">*</span>)<span class="cs-o">*</span>
+</code></pre>
+<p>最后一式把 1 成对加入，允许任意位置穿插 0。空串和 000 都有零个 1，必须接受。第一式只判断词形，关键字另由规则优先级或查表处理。</p>
+</details><details class="quiz"><summary>查看解析　4　逆序活跃性分析</summary><p>从出口向上计算。OUT 是下一行的 IN，IN = USE ∪ (OUT − DEF)。先移除被赋值变量，再加入右侧变量。</p>
+<table>
+<thead>
+<tr>
+<th>语句</th>
+<th>IN</th>
+<th>OUT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>{a,u}</td>
+<td>{x}</td>
+</tr>
+<tr>
+<td>4</td>
+<td>{a,u,b,c}</td>
+<td>{a,u}</td>
+</tr>
+<tr>
+<td>3</td>
+<td>{u,b,c}</td>
+<td>{a,u,b,c}</td>
+</tr>
+<tr>
+<td>2</td>
+<td>{t,b,c}</td>
+<td>{u,b,c}</td>
+</tr>
+<tr>
+<td>1</td>
+<td>{a,b,c}</td>
+<td>{t,b,c}</td>
+</tr>
+</tbody>
+</table>
+<p>第 4 行定义的新 t 在出口不活跃，也未被后续使用，可删除。第 1 行定义的旧 t 在第 2 行被读取，必须保留。表格按删除前的原程序计算。</p>
+</details><details class="quiz"><summary>查看解析　5　LR(0) 项目集与边</summary><pre><code><span class="cs-t">I</span><span class="cs-n">0</span>  <span class="cs-t">S′</span><span class="cs-o">→</span>·<span class="cs-t">S</span>    <span class="cs-t">S</span><span class="cs-o">→</span>·<span class="cs-t">CC</span>    <span class="cs-t">C</span><span class="cs-o">→</span>·<span class="cs-v">cC</span>    <span class="cs-t">C</span><span class="cs-o">→</span>·<span class="cs-v">d</span>
+<span class="cs-t">I</span><span class="cs-n">1</span>  <span class="cs-t">S′</span><span class="cs-o">→</span><span class="cs-t">S</span>·
+<span class="cs-t">I</span><span class="cs-n">2</span>  <span class="cs-t">S</span><span class="cs-o">→</span><span class="cs-t">C</span>·<span class="cs-t">C</span>    <span class="cs-t">C</span><span class="cs-o">→</span>·<span class="cs-v">cC</span>    <span class="cs-t">C</span><span class="cs-o">→</span>·<span class="cs-v">d</span>
+<span class="cs-t">I</span><span class="cs-n">3</span>  <span class="cs-t">C</span><span class="cs-o">→</span><span class="cs-v">c</span>·<span class="cs-t">C</span>    <span class="cs-t">C</span><span class="cs-o">→</span>·<span class="cs-v">cC</span>    <span class="cs-t">C</span><span class="cs-o">→</span>·<span class="cs-v">d</span>
+<span class="cs-t">I</span><span class="cs-n">4</span>  <span class="cs-t">C</span><span class="cs-o">→</span><span class="cs-v">d</span>·
+<span class="cs-t">I</span><span class="cs-n">5</span>  <span class="cs-t">S</span><span class="cs-o">→</span><span class="cs-t">CC</span>·
+<span class="cs-t">I</span><span class="cs-n">6</span>  <span class="cs-t">C</span><span class="cs-o">→</span><span class="cs-v">cC</span>·
+
+<span class="cs-t">I</span><span class="cs-n">0</span>  <span class="cs-t">S</span><span class="cs-o">→</span><span class="cs-t">I</span><span class="cs-n">1</span>   <span class="cs-t">C</span><span class="cs-o">→</span><span class="cs-t">I</span><span class="cs-n">2</span>   <span class="cs-v">c</span><span class="cs-o">→</span><span class="cs-t">I</span><span class="cs-n">3</span>   <span class="cs-v">d</span><span class="cs-o">→</span><span class="cs-t">I</span><span class="cs-n">4</span>
+<span class="cs-t">I</span><span class="cs-n">2</span>         <span class="cs-t">C</span><span class="cs-o">→</span><span class="cs-t">I</span><span class="cs-n">5</span>   <span class="cs-v">c</span><span class="cs-o">→</span><span class="cs-t">I</span><span class="cs-n">3</span>   <span class="cs-v">d</span><span class="cs-o">→</span><span class="cs-t">I</span><span class="cs-n">4</span>
+<span class="cs-t">I</span><span class="cs-n">3</span>         <span class="cs-t">C</span><span class="cs-o">→</span><span class="cs-t">I</span><span class="cs-n">6</span>   <span class="cs-v">c</span><span class="cs-o">→</span><span class="cs-t">I</span><span class="cs-n">3</span>   <span class="cs-v">d</span><span class="cs-o">→</span><span class="cs-t">I</span><span class="cs-n">4</span>
+</code></pre>
+<p>I3 读 c 后得到自身，要画自环。I1 是接受项所在状态，I4、I5、I6 各有一个普通完成项且没有移入项，其他状态无完成项，因此没有 LR(0) 冲突。状态编号可不同，项目和边必须一致。</p>
+</details></section></article></main><script>
 const q=document.querySelector('#q'),hits=document.querySelector('#hits'),items=[];
 const norm=s=>s.toLowerCase().replace(/\s/g,'');
 for(const s of document.querySelectorAll('section')){
-const k=s.closest('article').id.slice(1),name='单元'+k+' '+s.querySelector('h3').textContent;
+const k=s.closest('article').id.slice(1),name=k==='xam'?'原题参考 '+s.querySelector('h3').textContent:'单元'+k+' '+s.querySelector('h3').textContent;
 items.push([s,name,norm([...s.children].filter(e=>!e.classList.contains('pages')).map(e=>e.textContent).join(''))]);
 for(const f of s.querySelectorAll('figure'))items.push([f,name+' · p.'+f.id.split('-')[1],norm(f.querySelector('span').textContent)]);
 }
